@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Build the site
         uses: withastro/action@v3
+        with:
+          package-manager: npm
 
   deploy:
     needs: build
