@@ -1,0 +1,21 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    date?: string;
+    description?: string;
+  };
+}
+
+const { title, date, description } = Astro.props.frontmatter;
+---
+
+<Base title={title} description={description}>
+  <article class="container prose">
+    <h1>{title}</h1>
+    {date && <p class="post-date">{date}</p>}
+    <slot />
+  </article>
+</Base>

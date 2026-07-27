@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../site.config';
+---
+
+<Base title="Projects">
+  <section class="container">
+    <h1>Projects</h1>
+    <div class="grid">
+      {site.projects.map((p) => <ProjectCard {...p} />)}
+    </div>
+  </section>
+</Base>

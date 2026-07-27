@@ -1,0 +1,26 @@
+---
+import { site } from '../site.config';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <nav class="container">
+    <a href="/" class="brand">{site.name}</a>
+    <ul>
+      {nav.map((item) => (
+        <li>
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
