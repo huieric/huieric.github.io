@@ -3,40 +3,46 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#f6f8fa;color:#334155;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
-header{position:sticky;top:0;background:rgba(246,248,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;z-index:10}
-.nav{max-width:1180px;margin:0 auto;padding:.85rem 1.25rem;display:flex;align-items:center;gap:1.6rem}
-.brand{font-weight:700;color:#0f172a;margin-right:auto}
-.nav a{color:#64748b;font-size:.95rem}.nav a:hover{color:#2563eb;text-decoration:none}
-.nav a.active{color:#2563eb;font-weight:600}
-.pill{border:1px solid #bfe0d9;background:#ecfdf5;color:#0b5a53;border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-family:ui-monospace,monospace}
-.layout{max-width:1180px;margin:0 auto;padding:2rem 1.25rem 3rem;display:grid;grid-template-columns:250px 1fr;gap:2.2rem;align-items:start}
-aside{position:sticky;top:76px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.2rem 1.3rem}
+a{color:#1668a8;text-decoration:none}a:hover{text-decoration:underline}
+.layout{max-width:980px;margin:0 auto;padding:2rem 1.25rem 3rem;display:grid;grid-template-columns:230px 1fr;gap:2.2rem;align-items:start}
+aside{position:sticky;top:76px;background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:1.2rem 1.3rem}
 aside h3{margin:.2rem 0 .7rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
 aside ul{list-style:none;margin:0 0 1.2rem;padding:0}
 aside li{margin:.35rem 0}
 aside a{color:#475569;font-size:.92rem}
-aside a:hover{color:#2563eb;text-decoration:none}
-aside a.current{color:#2563eb;font-weight:600}
-main{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:2.4rem 2.6rem;min-width:0}
-h1{color:#0f172a;font-size:2rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.02em}
-h2{color:#0f172a;font-size:1.35rem;margin:2.2rem 0 .7rem;scroll-margin-top:84px}
-.date{color:#0d9488;font-size:.88rem;font-weight:600}
-pre{background:#0f172a;color:#e2e8f0;padding:1rem 1.2rem;border-radius:10px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+aside a:hover{color:#1668a8;text-decoration:none}
+aside a.current{color:#1668a8;font-weight:600}
+main{background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:2.4rem 2.6rem;min-width:0}
+h1{color:#18222c;font-size:2rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.02em}
+h2{color:#18222c;font-size:1.35rem;margin:2.2rem 0 .7rem;scroll-margin-top:84px}
+.date{color:#0f766e;font-size:.88rem;font-weight:600}
+pre{background:#18222c;color:#dde5ec;padding:1rem 1.2rem;border-radius:10px;overflow-x:auto;font-size:.88rem;line-height:1.55}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
-:not(pre)>code{background:#eff6ff;padding:.12em .35em;border-radius:5px;color:#1e40af}
+:not(pre)>code{background:#e8f1f8;padding:.12em .35em;border-radius:5px;color:#1668a8}
 img{max-width:100%;border-radius:8px}
-blockquote{border-left:3px solid #0d9488;margin:1.2rem 0;padding:.2rem 1rem;color:#64748b}
-.post-card{display:block;border:1px solid #e2e8f0;border-radius:12px;padding:1.3rem 1.5rem;margin-top:1.2rem}
+blockquote{border-left:3px solid #0f766e;margin:1.2rem 0;padding:.2rem 1rem;color:#556672}
+.post-card{display:block;border:1px solid #dde5ec;border-radius:12px;padding:1.3rem 1.5rem;margin-top:1.2rem}
 .post-card:hover{border-color:#c9d5df;text-decoration:none;box-shadow:0 6px 20px rgba(15,23,42,.05)}
 .post-card h2{margin:0;font-size:1.2rem}
-.post-card p{color:#64748b;margin:.4rem 0 0}
-footer{border-top:1px solid #e2e8f0;color:#64748b;font-size:.9rem}
-footer .wrap{max-width:1180px;margin:0 auto;padding:1.3rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
-@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}main{padding:1.6rem 1.3rem}.nav{gap:1rem;flex-wrap:wrap}}
-</style></head><body><header><nav class="nav"><a class="brand" href="/">Jinhui Zhu</a>
-<a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a><span class="pill">&#9679; Open to remote</span></nav></header>
-<div class="layout"><aside><h3>Blog</h3><ul><li><a class="current" href="/resume/blog/">All posts</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>About</h3><ul><li><a href="/">Resume</a></li><li><a href="/#projects">Projects</a></li><li><a href="https://github.com/huieric">GitHub</a></li></ul></aside><main><h1>Blog</h1><p style="color:#64748b;margin-top:.2rem">Notes on systems, programming languages, and building things.</p>
+.post-card p{color:#556672;margin:.4rem 0 0}
+footer{border-top:1px solid #dde5ec;color:#556672;font-size:.9rem}
+footer .wrap{max-width:980px;margin:0 auto;padding:1.3rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}main{padding:1.6rem 1.3rem}}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid #dde5ec}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:56px}
+.brand{font-weight:650;font-size:15.5px;letter-spacing:-.01em;color:#18222c;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13.5px;color:#556672;text-decoration:none;padding:10px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:6px}
+.nav-links a:hover{color:#1668a8;background:#e8f1f8;text-decoration:none}
+.nav-links a.active{color:#1668a8;font-weight:600}
+.online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+</style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
+<a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
+<span class="online"><i></i>Open to remote</span></div></nav>
+<div class="layout"><aside><h3>Blog</h3><ul><li><a class="current" href="/resume/blog/">All posts</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>About</h3><ul><li><a href="/">Resume</a></li><li><a href="/#projects">Projects</a></li><li><a href="https://github.com/huieric">GitHub</a></li></ul></aside><main><h1>Blog</h1><p style="color:#556672;margin-top:.2rem">Notes on systems, programming languages, and building things.</p>
 <a class="post-card" href="/resume/blog/sml/"><h2>A deep insight into Functional Programming</h2><p class="date">May 4, 2018</p>
 <p>What functional programming is, its history, and how it compares to imperative programming — with examples in Python, Clojure, Haskell, and C++.</p></a>
 </main></div><footer><div class="wrap"><span><a href="https://github.com/huieric">GitHub</a> &nbsp; <a href="mailto:huieric2015@gmail.com">Email</a></span><span>&copy; 2026 Jinhui Zhu</span></div></footer></body></html>
