@@ -290,47 +290,44 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
   .job::after{left:-26px}
   .contact-box{padding:24px 20px}
 }
-/* ---- Print / Download PDF: clean A4 resume ---- */
-@page{size:A4;margin:13mm 12mm}
+/* ---- Print / Download PDF: traditional resume document only ---- */
+.print-resume{display:none}
+@page{size:A4;margin:13mm 14mm}
 @media print{
   html{scroll-behavior:auto}
-  body{background:#fff;font-size:12.5px;padding-bottom:0}
-  *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  nav,.term,.cta,.filters,.toast,.view-all,#copy-email,.copy-row .btn,footer,.viz{display:none!important}
-  .wrap{max-width:none;padding:0}
-  .hero{padding:0}
-  h1{font-size:36px;margin-bottom:6px}
-  .role{margin-bottom:12px}
-  .lede{font-size:13.5px;line-height:1.65;margin-bottom:16px}
-  .pills{margin-bottom:16px}
-  .social-row{margin-bottom:20px;gap:6px 18px}
-  .social-row a{min-height:0}
-  .social-row a[href^="http"]::after{content:" (" attr(href) ")";font-size:10.5px;color:var(--dim);word-break:break-all}
-  .stats{padding:16px 0}
-  .stat .num{font-size:24px}
-  section{padding:30px 0 0}
-  .eyebrow{break-after:avoid;margin-bottom:6px}
-  h2{font-size:22px;break-after:avoid}
-  .sub{font-size:13px;margin-bottom:20px;line-height:1.6}
-  .core-langs,.skill,.job,.edu,.cert-row,.tz-card,.work-card,.build-card,.post-card,.contact-box{break-inside:avoid}
-  .job{padding:18px 20px;margin-bottom:12px}
-  .proj-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .proj{break-inside:avoid}
-  .proj[hidden]{display:flex!important}
-  .proj.flagship{grid-column:1/-1}
-  .proj.secondary{grid-column:auto}
-  .proj-body,.proj.secondary .proj-body{padding:16px 18px;gap:8px}
-  .proj h3{font-size:16px}
-  .proj.flagship h3{font-size:18px}
-  .proj p,.proj.secondary .proj-body>p:not(.kind):not(.note){font-size:12.5px;line-height:1.6}
-  .proj ul{font-size:12px;line-height:1.6}
-  .proj.flagship ul{columns:2}
-  .proj .link{min-height:0;padding:4px 0}
-  .build-grid{grid-template-columns:repeat(2,1fr)}
-  .tz-grid,.work-grid{grid-template-columns:repeat(2,1fr)}
-  .post-grid .post-card{padding:18px}
-  .contact-box{padding:20px}
-  .email{border:0;background:transparent;padding:0}
+  body{background:#fff;padding-bottom:0}
+  body>*:not(.print-resume){display:none!important}
+  .print-resume{display:block;color:#1a1a1a;font-size:12.8px;line-height:1.55}
+  html[lang="zh-CN"] .pr-en{display:none!important}
+  html:not([lang="zh-CN"]) .pr-zh{display:none!important}
+  .pr-head{border-bottom:2.2px solid #1668a8;padding-bottom:12px;margin-bottom:15px}
+  .pr-name{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.15;margin:0}
+  .pr-name small{font-size:16px;font-weight:500;color:#555;letter-spacing:.08em;margin-left:10px}
+  .pr-title{font-size:14.5px;font-weight:600;color:#1668a8;margin:5px 0 8px}
+  .pr-contact{font-size:12px;color:#333;line-height:1.7;margin:0}
+  .pr-contact a{color:#333;text-decoration:none}
+  .pr-contact .sep{color:#aaa;margin:0 6px}
+  section.pr-sec{padding:0;margin:0 0 15px}
+  .pr-sec>h2{font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1668a8;border-bottom:1px solid #c9d5df;padding-bottom:4px;margin:0 0 9px;break-after:avoid}
+  .pr-zh .pr-sec>h2{letter-spacing:.22em}
+  .pr-sec p{margin:0 0 6px}
+  .pr-skills{list-style:none;margin:0;padding:0}
+  .pr-skills li{display:grid;grid-template-columns:158px 1fr;gap:10px;margin:0 0 3.5px}
+  .pr-zh .pr-skills li{grid-template-columns:96px 1fr}
+  .pr-skills b{font-weight:650}
+  .pr-entry{margin:0 0 11px;break-inside:avoid}
+  .pr-entry:last-child{margin-bottom:0}
+  .pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;break-after:avoid}
+  .pr-row h3{font-size:13.5px;font-weight:700;margin:0;line-height:1.45}
+  .pr-row h3 .pr-org{font-weight:600;color:#1668a8}
+  .pr-row h3 .pr-tech{font-weight:500;color:#555;font-size:12px}
+  .pr-date{font-size:12px;color:#555;white-space:nowrap}
+  .pr-link{font-family:var(--mono);font-size:11.5px;color:#1668a8;text-decoration:none;white-space:nowrap}
+  .pr-entry p{margin:2px 0 4px}
+  .pr-entry ul{margin:2px 0 0;padding-left:17px}
+  .pr-entry li{margin:0 0 2.5px}
+  .pr-note{font-size:11.5px;color:#666;margin:-2px 0 10px}
+  .pr-edu-detail{color:#333;margin:2px 0 0}
   a{text-decoration:none}
 }
 </style>
@@ -819,6 +816,185 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     <span>Shenzhen · UTC+8 · Remote</span>
   </div>
 </footer>
+<!-- Print-only traditional resume: hidden on screen, the only thing printed / exported to PDF -->
+<div class="print-resume" aria-hidden="true">
+  <article class="pr-en">
+    <header class="pr-head">
+      <h1 class="pr-name">JINHUI ZHU<small>朱锦辉</small></h1>
+      <p class="pr-title">Senior Backend Engineer — Game Servers · Trading Systems · CI/CD</p>
+      <p class="pr-contact">Shenzhen, China (UTC+8) · Open to remote<span class="sep">|</span><a href="mailto:huieric2015@gmail.com">huieric2015@gmail.com</a><span class="sep">|</span><a href="https://github.com/huieric">github.com/huieric</a><span class="sep">|</span><a href="https://x.com/huierichui">x.com/huierichui</a><span class="sep">|</span><a href="https://huieric.github.io/">huieric.github.io</a></p>
+    </header>
+
+    <section class="pr-sec">
+      <h2>Summary</h2>
+      <p>Backend engineer with 7+ years of experience building the systems behind live games and automated trading. Five years at Tencent IEG TiMi Studio as a Senior Backend Engineer (T9, Outstanding rating H1 2023), owning progression/economy, friend, team and PvE session systems through multiple public test launches. Now a Senior Quantitative Developer building market-data pipelines and automated overseas futures trading systems. Strengths: realtime services, observability, load testing and CI/CD — shipped to production and kept alive under load. M.S. in Computer Science &amp; Engineering, Arizona State University, GPA 4.0.</p>
+    </section>
+
+    <section class="pr-sec">
+      <h2>Core Skills</h2>
+      <ul class="pr-skills">
+        <li><b>Languages</b><span>Python (10 yrs) · C++ (9 yrs) · Go (5 yrs) · Node.js (3 yrs)</span></li>
+        <li><b>Game Servers</b><span>Progression / economy, friend service, team service, PvE sessions, live ops, public test launches</span></li>
+        <li><b>Trading Systems</b><span>Market-data ingestion, data cleaning, data analysis, automated overseas futures trading</span></li>
+        <li><b>Protocols &amp; Tooling</b><span>Protocol Buffers, dynamic configuration, API development</span></li>
+        <li><b>Reliability &amp; Delivery</b><span>Prometheus monitoring &amp; alerting, load testing, performance optimization, CI/CD, automated testing, continuous deployment</span></li>
+      </ul>
+    </section>
+
+    <section class="pr-sec">
+      <h2>Work Experience</h2>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>Senior Quantitative Developer <span class="pr-org">— Quantitative Investment</span></h3><span class="pr-date">2024 — Present</span></div>
+        <ul>
+          <li>Build the data and execution backbone for automated overseas futures trading.</li>
+          <li>Market-data ingestion, cleaning and analysis at scale.</li>
+          <li>Automated overseas futures trading systems.</li>
+        </ul>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>Senior Backend Engineer (T9) <span class="pr-org">— Tencent IEG · TiMi Studio</span></h3><span class="pr-date">2019 — 2024</span></div>
+        <ul>
+          <li>Owned core backend systems for live games through multiple public test launches and live-ops cycles; rated Outstanding in H1 2023.</li>
+          <li>Progression / economy, friend service, team service and PvE session systems.</li>
+          <li>2023: rebuilt dynamic configuration on Protocol Buffers, so live tuning ships without restarting servers.</li>
+          <li>Prometheus monitoring &amp; alerting for server health.</li>
+          <li>Load testing and performance optimization before launches.</li>
+          <li>Server CI/CD and MR pipeline: automated testing and continuous deployment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>Projects</h2>
+      <p class="pr-note">Personal open-source / showcase projects, rebuilt clean-room — no company code, data, users or scale claimed. Benchmarks measured 2026-12-29.</p>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>GameCore — Game Backend + Unreal Client <span class="pr-tech">· Node.js (zero deps) + Unreal Engine 5</span></h3><a class="pr-link" href="https://github.com/huieric/gamecore">github.com/huieric/gamecore</a></div>
+        <p>Clean-room reimplementation of live-game backend systems: progression/economy with idempotent grants and transaction log, friend &amp; team services, PvE session settlement, versioned dynamic config with hot reload, Prometheus metrics and journal crash recovery; UE5 C++ client skeleton over HTTP/JSON (requires Unreal Engine 5 to build). 6/6 tests passing; 5,186 req/s at 2,000 clients.</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>FuturesDesk — Futures Market Data &amp; Automated Trading <span class="pr-tech">· Python (zero deps), simulated</span></h3><a class="pr-link" href="https://github.com/huieric/futuresdesk">github.com/huieric/futuresdesk</a></div>
+        <p>Overseas-futures stack: contract specs &amp; trading sessions, feed gateway with disconnect gap-backfill, price-time priority matching engine, OMS with idempotent client order IDs, pre-trade risk (position / margin / price collar) with a daily-loss kill switch, and event-journal recovery. Simulated / paper trading only. 16/16 tests passing; order book 389,953 orders/sec, end-to-end 48,756 ticks/sec.</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>tableau — Protobuf Configuration Converter <span class="pr-tech">· Go, open source</span></h3><a class="pr-link" href="https://github.com/tableauio/tableau">github.com/tableauio/tableau</a></div>
+        <p>Converts authored configuration into typed Protobuf output that games and services load safely — the open-source sibling of the dynamic-config work led at Tencent.</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>ArenaCore — Realtime Game-Server Core <span class="pr-tech">· Node.js (zero deps)</span></h3><a class="pr-link" href="https://github.com/huieric/arenacore">github.com/huieric/arenacore</a></div>
+        <p>TCP NDJSON protocol, presence &amp; friends, parties, rating-bucket matchmaking, authoritative 20Hz tick rooms and Prometheus metrics. 12/12 tests passing; load test on a single 4-vCPU VM: 1,000 clients all matched with 0 errors (queue-to-match p50 3ms); 2,000 clients, 500 rooms, 40,000 state frames/sec, 0 errors.</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>TickForge — Market-Data Pipeline &amp; Backtesting <span class="pr-tech">· Python (zero deps)</span></h3><a class="pr-link" href="https://github.com/huieric/tickforge">github.com/huieric/tickforge</a></div>
+        <p>Auditable tick cleaning, OHLCV+VWAP aggregation, one shared engine for backtest and paper replay (signals execute at next-bar open, no look-ahead), with fees, slippage and drawdown halt. 12/12 tests passing; 1M ticks on a single 4-vCPU VM: clean+aggregate 505,685 ticks/sec, end-to-end 192,583 ticks/sec.</p>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>Education</h2>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>M.S. Computer Science &amp; Engineering <span class="pr-org">— Arizona State University</span></h3><span class="pr-date">2024 — 2026</span></div>
+        <p class="pr-edu-detail">GPA 4.0 / 4.0</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>B.S. Computer Science &amp; Technology <span class="pr-org">— Huazhong University of Science and Technology</span></h3><span class="pr-date">2015 — 2019</span></div>
+        <p class="pr-edu-detail">Wuhan, China</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>ASU Professional Certification — AI/ML · Big Data <span class="pr-org">— Arizona State University</span></h3><span class="pr-date">Application submitted · Under review</span></div>
+        <p class="pr-edu-detail">Parchment digital badge</p>
+      </div>
+    </section>
+  </article>
+
+  <article class="pr-zh">
+    <header class="pr-head">
+      <h1 class="pr-name">朱锦辉<small>JINHUI ZHU</small></h1>
+      <p class="pr-title">高级后端工程师 — 游戏服务器 · 交易系统 · CI/CD</p>
+      <p class="pr-contact">深圳（UTC+8）· 开放远程机会<span class="sep">|</span><a href="mailto:huieric2015@gmail.com">huieric2015@gmail.com</a><span class="sep">|</span><a href="https://github.com/huieric">github.com/huieric</a><span class="sep">|</span><a href="https://x.com/huierichui">x.com/huierichui</a><span class="sep">|</span><a href="https://huieric.github.io/">huieric.github.io</a></p>
+    </header>
+
+    <section class="pr-sec">
+      <h2>个人简介</h2>
+      <p>7 年以上后端开发经验，构建支撑在线游戏与自动化交易的系统。在 Tencent IEG TiMi Studio 任高级后端工程师（T9，2023 年上半年 Outstanding 评级）五年，负责成长/经济、好友、组队与 PvE 对局系统，经历多次公测上线。现任高级量化开发工程师，负责行情数据管道与海外期货自动化交易系统。擅长实时服务、可观测性、压力测试与 CI/CD——交付到生产环境，并在高负载下稳定运行。Arizona State University 计算机科学与工程硕士，GPA 4.0。</p>
+    </section>
+
+    <section class="pr-sec">
+      <h2>核心技能</h2>
+      <ul class="pr-skills">
+        <li><b>编程语言</b><span>Python（10 年）· C++（9 年）· Go（5 年）· Node.js（3 年）</span></li>
+        <li><b>游戏服务器</b><span>成长 / 经济系统、好友服务、组队服务、PvE 对局、线上运营、公测上线</span></li>
+        <li><b>交易系统</b><span>行情数据接入、数据清洗、数据分析、海外期货自动化交易</span></li>
+        <li><b>协议与工具</b><span>Protocol Buffers、动态配置、API 开发</span></li>
+        <li><b>可靠性与交付</b><span>Prometheus 监控与告警、压力测试、性能优化、CI/CD、自动化测试、持续部署</span></li>
+      </ul>
+    </section>
+
+    <section class="pr-sec">
+      <h2>工作经历</h2>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>高级量化开发工程师 <span class="pr-org">— 量化投资机构</span></h3><span class="pr-date">2024 — 至今</span></div>
+        <ul>
+          <li>为海外期货自动化交易构建数据与执行骨干系统。</li>
+          <li>大规模行情数据接入、清洗与分析。</li>
+          <li>海外期货自动化交易系统。</li>
+        </ul>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>高级后端工程师（T9）<span class="pr-org">— Tencent IEG · TiMi Studio</span></h3><span class="pr-date">2019 — 2024</span></div>
+        <ul>
+          <li>负责在线游戏核心后端系统，经历多次公测上线与线上运营周期；获评 2023 年上半年 Outstanding（杰出）。</li>
+          <li>成长 / 经济、好友服务、组队服务与 PvE 对局系统。</li>
+          <li>2023 年：基于 Protocol Buffers 重构动态配置，线上调参无需重启服务器即可发布。</li>
+          <li>基于 Prometheus 的服务器健康监控与告警。</li>
+          <li>上线前的压力测试与性能优化。</li>
+          <li>服务器 CI/CD 与 MR 流水线：自动化测试、持续部署。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>项目经验</h2>
+      <p class="pr-note">个人开源 / 展示项目，以 clean-room 方式重建——不涉及任何公司代码、数据、用户或规模。基准为 2026-12-29 实测。</p>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>GameCore — 游戏后端 + Unreal 客户端 <span class="pr-tech">· Node.js（零依赖）+ Unreal Engine 5</span></h3><a class="pr-link" href="https://github.com/huieric/gamecore">github.com/huieric/gamecore</a></div>
+        <p>以 clean-room 方式重新实现在线游戏后端系统：支持幂等发放与完整交易日志的成长/经济系统、好友与组队服务、PvE 对局结算、带热重载的版本化动态配置、Prometheus 指标与日志崩溃恢复；UE5 C++ 客户端骨架通过 HTTP/JSON 通信（构建需 Unreal Engine 5）。6/6 测试通过；2,000 客户端下 5,186 req/s。</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>FuturesDesk — 期货行情与自动化交易 <span class="pr-tech">· Python（零依赖），模拟交易</span></h3><a class="pr-link" href="https://github.com/huieric/futuresdesk">github.com/huieric/futuresdesk</a></div>
+        <p>海外期货技术栈：合约规格与交易时段、带断线缺口回补的行情网关、价格-时间优先撮合引擎、带幂等客户端订单号的 OMS、交易前风控（持仓 / 保证金 / 价格笼）与日亏损熔断开关、事件日志恢复。仅为模拟 / 纸面交易。16/16 测试通过；订单簿 389,953 单/秒，端到端 48,756 ticks/秒。</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>tableau — Protobuf 配置转换器 <span class="pr-tech">· Go，开源项目</span></h3><a class="pr-link" href="https://github.com/tableauio/tableau">github.com/tableauio/tableau</a></div>
+        <p>将人工编写的配置转换为游戏与服务可安全加载的类型化 Protobuf 输出——在 Tencent 主导的动态配置工作的开源姊妹项目。</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>ArenaCore — 实时游戏服务器核心 <span class="pr-tech">· Node.js（零依赖）</span></h3><a class="pr-link" href="https://github.com/huieric/arenacore">github.com/huieric/arenacore</a></div>
+        <p>TCP NDJSON 协议、在线状态与好友、组队、按评分分桶的匹配、权威 20Hz tick 房间与 Prometheus 指标。12/12 测试通过；单台 4 vCPU 虚拟机压力测试：1,000 客户端全部匹配成功、0 错误（排队到匹配 p50 为 3ms）；2,000 客户端、500 个房间、40,000 状态帧/秒、0 错误。</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>TickForge — 行情数据管道与回测 <span class="pr-tech">· Python（零依赖）</span></h3><a class="pr-link" href="https://github.com/huieric/tickforge">github.com/huieric/tickforge</a></div>
+        <p>可审计的 tick 清洗、OHLCV+VWAP 聚合、回测与模拟回放共用同一引擎（信号在下一根 K 线开盘执行、无未来函数），带手续费、滑点与回撤熔断。12/12 测试通过；单台 4 vCPU 虚拟机处理 100 万 ticks：清洗+聚合 505,685 ticks/秒，端到端 192,583 ticks/秒。</p>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>教育背景</h2>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>计算机科学与工程硕士 <span class="pr-org">— Arizona State University</span></h3><span class="pr-date">2024 — 2026</span></div>
+        <p class="pr-edu-detail">GPA 4.0 / 4.0</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>计算机科学与技术学士 <span class="pr-org">— 华中科技大学</span></h3><span class="pr-date">2015 — 2019</span></div>
+        <p class="pr-edu-detail">中国 · 武汉</p>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><h3>ASU 专业认证 — AI/ML · Big Data <span class="pr-org">— Arizona State University</span></h3><span class="pr-date">已提交申请 · 审核中</span></div>
+        <p class="pr-edu-detail">Parchment 数字徽章</p>
+      </div>
+    </section>
+  </article>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script>
@@ -979,7 +1155,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
       acceptNode: function(node){
         var p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest("script, style, .term, .lang-switch")) return NodeFilter.FILTER_REJECT;
+        if (p.closest("script, style, .term, .lang-switch, .print-resume")) return NodeFilter.FILTER_REJECT;
         return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
@@ -1050,7 +1226,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     });
   });
 
-  // Download PDF: browser print dialog; @media print renders a clean A4 resume
+  // Download PDF: browser print dialog; @media print outputs only the traditional resume document (.print-resume), in the current language
   document.querySelectorAll("[data-download-pdf]").forEach(function(btn){
     btn.addEventListener("click", function(){ window.print(); });
   });
