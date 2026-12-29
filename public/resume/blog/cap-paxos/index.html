@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浅谈分布式理论：从 CAP 到 Paxos · Jinhui Zhu</title>
+<meta name="description" content="从 CAP、BASE、2PC/3PC 到 Paxos，梳理分布式一致性理论。腾讯期间所写，润色转载。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f6f8fa;color:#334155;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+a{color:#1668a8;text-decoration:none}a:hover{text-decoration:underline}
+.layout{max-width:980px;margin:0 auto;padding:2rem 1.25rem 3rem;display:grid;grid-template-columns:230px 1fr;gap:2.2rem;align-items:start}
+aside{position:sticky;top:76px;background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:1.2rem 1.3rem}
+aside h3{margin:.2rem 0 .7rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+aside ul{list-style:none;margin:0 0 1.2rem;padding:0}
+aside li{margin:.35rem 0}
+aside a{color:#475569;font-size:.92rem}
+aside a:hover{color:#1668a8;text-decoration:none}
+aside a.current{color:#1668a8;font-weight:600}
+main{background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:2.4rem 2.6rem;min-width:0}
+h1{color:#18222c;font-size:2rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.02em}
+h2{color:#18222c;font-size:1.35rem;margin:2.2rem 0 .7rem;scroll-margin-top:84px}
+.date{color:#0f766e;font-size:.88rem;font-weight:600}
+pre{background:#18222c;color:#dde5ec;padding:1rem 1.2rem;border-radius:10px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+:not(pre)>code{background:#e8f1f8;padding:.12em .35em;border-radius:5px;color:#1668a8}
+img{max-width:100%;border-radius:8px}
+blockquote{border-left:3px solid #0f766e;margin:1.2rem 0;padding:.2rem 1rem;color:#556672}
+.post-card{display:block;border:1px solid #dde5ec;border-radius:12px;padding:1.3rem 1.5rem;margin-top:1.2rem}
+.post-card:hover{border-color:#c9d5df;text-decoration:none;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.post-card h2{margin:0;font-size:1.2rem}
+.post-card p{color:#556672;margin:.4rem 0 0}
+footer{border-top:1px solid #dde5ec;color:#556672;font-size:.9rem}
+footer .wrap{max-width:980px;margin:0 auto;padding:1.3rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}main{padding:1.6rem 1.3rem}}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid #dde5ec}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:56px}
+.brand{font-weight:650;font-size:15.5px;letter-spacing:-.01em;color:#18222c;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13.5px;color:#556672;text-decoration:none;padding:10px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:6px}
+.nav-links a:hover{color:#1668a8;background:#e8f1f8;text-decoration:none}
+.nav-links a.active{color:#1668a8;font-weight:600}
+.online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+</style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
+<a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
+<span class="online"><i></i>Open to remote</span></div></nav>
+<div class="layout"><aside><h3>Blog</h3><ul><li><a href="/resume/blog/">All posts</a></li><li><a class="current" href="/resume/blog/cap-paxos/">浅谈分布式理论：从 CAP 到 Paxos</a></li><li><a href="/resume/blog/dynamic-config/">Shipping Game Config Without Restarting the Server</a></li><li><a href="/resume/blog/market-data-pipeline/">Cleaning Market Data Before It Cleans You Out</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>On this page</h3><ul><li><a href="#">什么是分布式一致性问题</a></li><li><a href="#cap">CAP 理论</a></li><li><a href="#base">BASE 理论</a></li><li><a href="#2pc-3pc">2PC 与 3PC</a></li><li><a href="#2pc">2PC：二阶段提交</a></li><li><a href="#3pc">3PC：三阶段提交</a></li><li><a href="#paxos">Paxos 算法</a></li><li><a href="#">参考资料</a></li></ul></aside><main><h1>浅谈分布式理论：从 CAP 到 Paxos</h1><p class="date">February 29, 2024 · 原载于鹅厂架构师</p><p>从 2000 年 CAP 猜想提出，到今天上云成为大势所趋，分布式一致性早已是每个后端工程师绕不开的问题。这篇文章是我在腾讯期间写的一篇梳理，从 CAP、BASE 一路讲到 2PC/3PC 和 Paxos，重新润色后发在这里。</p>
+<h2 id="">什么是分布式一致性问题</h2>
+<p>业务增长后，提升系统吞吐通常有两条路：</p>
+<ul>
+<li><strong>垂直扩展</strong>：提升单机性能，靠多线程榨干一台机器。</li>
+<li><strong>水平扩展</strong>：多台普通机器通过网络协作，共同提供服务。</li>
+</ul>
+<p>垂直扩展有两个致命缺陷：单机性能不可能无限提升；且存在单点问题——CPU、内存、硬盘任意一环故障，整个系统不可用。因此水平扩展是必然选择。</p>
+<p>但水平扩展随之带来新问题：为了可用性和性能，数据必须复制到多个节点，让每个副本都能提供服务。那么，<strong>如何保证不同节点上的数据是一致的？</strong> 这就是分布式一致性问题。</p>
+<h2 id="cap">CAP 理论</h2>
+<p>单机系统可以用 ACID 保证严格一致性，但分布式环境存在通信异常、网络分区和节点故障，传统事务模型难以胜任，可用性与严格一致性往往无法兼得。</p>
+<p>2000 年 7 月，加州大学伯克利分校的 Eric Brewer 教授提出 CAP 猜想，两年后得到证明：一个分布式系统不可能同时满足<strong>一致性（Consistency）</strong>、<strong>可用性（Availability）</strong>和<strong>分区容错性（Partition Tolerance）</strong>，最多同时满足其中两个。</p>
+<p>节点的加入与退出本身就可以看作一种特殊的网络分区，因此分区容错是分布式系统的基本要求。于是真正的取舍只剩一个：<strong>一致性，还是可用性。</strong></p>
+<h2 id="base">BASE 理论</h2>
+<p>BASE 是 Basically Available（基本可用）、Soft State（软状态）、Eventually Consistent（最终一致性）的缩写，是对 CAP 中一致性与可用性权衡的结果。核心思想是：即使做不到强一致性，应用也可以根据自身业务特点，采用适当方法达到最终一致性。</p>
+<ul>
+<li><strong>基本可用</strong>：出现不可预知故障时，允许损失部分可用性，如响应变慢、服务降级。</li>
+<li><strong>软状态</strong>：允许数据存在中间状态，且该状态不影响系统整体可用性。</li>
+<li><strong>最终一致性</strong>：所有数据副本经过一段时间的同步后，最终达到一致。</li>
+</ul>
+<p>BASE 面向大型高可用、可扩展的分布式系统，与 ACID 相反：通过牺牲强一致性换取可用性，允许数据在一段时间内不一致，但最终收敛。</p>
+<h2 id="2pc-3pc">2PC 与 3PC</h2>
+<p>当一个事务跨越多个节点，节点之间无法直接得知彼此的操作结果。为了保持事务的 ACID 特性，需要引入<strong>协调者（Coordinator）</strong>统一调度，由此衍生出二阶段提交（2PC）与三阶段提交（3PC）。</p>
+<h2 id="2pc">2PC：二阶段提交</h2>
+<p><strong>阶段一，投票。</strong> 协调者向所有参与者发送事务内容，询问是否可以提交；参与者执行事务操作，将 Undo/Redo 信息写入事务日志，再回复协调者。</p>
+<p><strong>阶段二，执行。</strong> 若全部回复 Yes，协调者发出 Commit 请求，参与者提交、释放资源并回复 Ack；若任一回复 No 或超时，协调者发出 Rollback 请求，参与者用 Undo 信息回滚、释放资源并回复 Ack。</p>
+<p>优点是原理简单、实现方便。缺点也很明显：</p>
+<ul>
+<li><strong>同步阻塞</strong>：参与者等待期间无法进行其他操作。</li>
+<li><strong>单点问题</strong>：协调者故障，整个事务系统停摆。</li>
+<li><strong>脑裂</strong>：Commit 只送达部分参与者时（如网络分区或协调者中途崩溃），数据出现不一致。</li>
+</ul>
+<h2 id="3pc">3PC：三阶段提交</h2>
+<p>3PC 把 2PC 的第二阶段拆开，并引入超时机制：</p>
+<ul>
+<li><strong>CanCommit</strong>：协调者询问参与者是否可以提交，参与者仅回复，不执行。</li>
+<li><strong>PreCommit</strong>：全部 Yes 时协调者发出 PreCommit，参与者执行事务、写 Undo/Redo 日志并回复；任一 No 或超时则中断。</li>
+<li><strong>DoCommit</strong>：协调者收到全部 Ack 后发出 DoCommit；参与者收到请求、或等待超时，都会执行提交并回复 Ack。任一 No 或超时则用 Undo 回滚。</li>
+</ul>
+<p>相对 2PC 的改进：拆分阶段减小了阻塞范围；协调者单点故障后，参与者可凭超时继续达成一致，避免无限期等待。</p>
+<h2 id="paxos">Paxos 算法</h2>
+<p>Paxos 要解决的问题是：一组可以提出提案的进程，如何保证<strong>只有一个提案被选定</strong>；没有提案提出时，不会有提案被选定；提案选定后，进程能获取到它。</p>
+<p>算法中有三种角色：<strong>Proposer</strong>（提案者）、<strong>Acceptor</strong>（接受者）、<strong>Learner</strong>（学习者）。</p>
+<p><strong>提案选定，阶段一（Prepare）。</strong> Proposer 选择提案编号 Mn，向超过半数的 Acceptor 发送 Prepare 请求。Acceptor 若收到编号大于其已响应过的所有 Prepare 的请求，就把自己已批准的最大编号提案作为响应，并承诺不再批准编号小于 Mn 的提案。</p>
+<p><strong>提案选定，阶段二（Accept）。</strong> Proposer 收到半数以上 Acceptor 的响应后，发出针对 [Mn, Vn] 的 Accept 请求，其中 Vn 取响应中编号最大的提案值。Acceptor 只要尚未响应过编号大于 Mn 的 Prepare，就可以批准该提案。</p>
+<p><strong>提案获取。</strong> Acceptor 先把获批提案发给一个特定的 Learner 集合，再由其同步给其他 Learner，既减少通信次数，也避免单个 Learner 的单点不稳定。</p>
+<p>Paxos 引入了「少数服从多数」原则，支持节点角色轮换，极大避免了单点，也解决了脑裂，是目前最优秀的分布式一致性协议之一。后来工程上更常见的 Raft，可以看作 Paxos 思想的可理解性重构。</p>
+<h2 id="">参考资料</h2>
+<p>《从 Paxos 到 ZooKeeper：分布式一致性原理与实践》，倪超，电子工业出版社。</p>
+<p>原文发表于腾讯「鹅厂架构师」公众号与知乎专栏（2024-02-29），作者 shannon。本文为作者本人润色转载，原文链接见文末。</p><p style="color:#556672;font-size:.9rem">原文：<a href="https://zhuanlan.zhihu.com/p/683919768" target="_blank" rel="noopener">浅谈分布式理论：从CAP到Paxos（知乎）</a></p></main></div><footer><div class="wrap"><span><a href="https://github.com/huieric">GitHub</a> &nbsp; <a href="mailto:huieric2015@gmail.com">Email</a></span><span>&copy; 2026 Jinhui Zhu</span></div></footer></body></html>
