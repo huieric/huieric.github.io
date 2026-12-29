@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleaning Market Data Before It Cleans You Out · Jinhui Zhu</title>
+<meta name="description" content="Tick ingestion, deduplication, gap handling and no-lookahead backtests from building automated futures trading systems.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f6f8fa;color:#334155;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+a{color:#1668a8;text-decoration:none}a:hover{text-decoration:underline}
+.layout{max-width:980px;margin:0 auto;padding:2rem 1.25rem 3rem;display:grid;grid-template-columns:230px 1fr;gap:2.2rem;align-items:start}
+aside{position:sticky;top:76px;background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:1.2rem 1.3rem}
+aside h3{margin:.2rem 0 .7rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+aside ul{list-style:none;margin:0 0 1.2rem;padding:0}
+aside li{margin:.35rem 0}
+aside a{color:#475569;font-size:.92rem}
+aside a:hover{color:#1668a8;text-decoration:none}
+aside a.current{color:#1668a8;font-weight:600}
+main{background:#fff;border:1px solid #dde5ec;border-radius:14px;padding:2.4rem 2.6rem;min-width:0}
+h1{color:#18222c;font-size:2rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.02em}
+h2{color:#18222c;font-size:1.35rem;margin:2.2rem 0 .7rem;scroll-margin-top:84px}
+.date{color:#0f766e;font-size:.88rem;font-weight:600}
+pre{background:#18222c;color:#dde5ec;padding:1rem 1.2rem;border-radius:10px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+:not(pre)>code{background:#e8f1f8;padding:.12em .35em;border-radius:5px;color:#1668a8}
+img{max-width:100%;border-radius:8px}
+blockquote{border-left:3px solid #0f766e;margin:1.2rem 0;padding:.2rem 1rem;color:#556672}
+.post-card{display:block;border:1px solid #dde5ec;border-radius:12px;padding:1.3rem 1.5rem;margin-top:1.2rem}
+.post-card:hover{border-color:#c9d5df;text-decoration:none;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.post-card h2{margin:0;font-size:1.2rem}
+.post-card p{color:#556672;margin:.4rem 0 0}
+footer{border-top:1px solid #dde5ec;color:#556672;font-size:.9rem}
+footer .wrap{max-width:980px;margin:0 auto;padding:1.3rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}main{padding:1.6rem 1.3rem}}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid #dde5ec}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:56px}
+.brand{font-weight:650;font-size:15.5px;letter-spacing:-.01em;color:#18222c;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13.5px;color:#556672;text-decoration:none;padding:10px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:6px}
+.nav-links a:hover{color:#1668a8;background:#e8f1f8;text-decoration:none}
+.nav-links a.active{color:#1668a8;font-weight:600}
+.online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+</style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
+<a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
+<span class="online"><i></i>Open to remote</span></div></nav>
+<div class="layout"><aside><h3>Blog</h3><ul><li><a href="/resume/blog/">All posts</a></li><li><a class="current" href="/resume/blog/market-data-pipeline/">Cleaning Market Data Before It Cleans You Out</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>On this page</h3><ul><li><a href="#ticks-arrive-dirty">Ticks arrive dirty</a></li><li><a href="#freshness-is-a-risk-control">Freshness is a risk control</a></li><li><a href="#backtests-lie-politely">Backtests lie politely</a></li><li><a href="#observability-or-it-didn-t-happen">Observability or it didn't happen</a></li></ul></aside><main><h1>Cleaning Market Data Before It Cleans You Out</h1><p class="date">December 29, 2026</p><p>Automated trading strategies rarely fail because the signal was stupid. They fail because the data lied: a duplicated tick, a stale quote treated as fresh, a backtest that quietly peeked at the future. Since 2024 I have built market-data ingestion and automated overseas futures trading systems, and most of the engineering is defensive. Here is where the bodies are buried.</p>
+<h2 id="ticks-arrive-dirty">Ticks arrive dirty</h2>
+<p>Real feeds give you duplicates after reconnects, out-of-order packets, zero or negative prices from bad prints, and gaps when a connection drops mid-session. The ingestion layer has to assume all of it:</p>
+<ul>
+<li><strong>Deduplicate</strong> on (instrument, timestamp, sequence) before anything downstream sees the tick.</li>
+<li><strong>Reject bad prints</strong> — non-positive prices, absurd jumps versus the last good quote — and count them; a rising reject rate is itself a signal about feed health.</li>
+<li><strong>Detect gaps</strong> by sequence number and backfill from the gateway before resuming, rather than silently trading through a hole.</li>
+</ul>
+<h2 id="freshness-is-a-risk-control">Freshness is a risk control</h2>
+<p>A strategy trading on a 30-second-old quote is not trading, it is donating. Every quote carries its exchange timestamp and arrival timestamp; the engine refuses to act when data age exceeds a threshold, and pre-trade risk checks run before any order leaves: position limits, price collars versus the last good price, and a daily-loss kill switch that cancels open orders and flattens positions. In [FuturesDesk](https://github.com/huieric/futuresdesk), my simulated futures system, the demo strategy loses money on a random-walk day and the kill switch is what stops the bleeding — that is the point of the demo.</p>
+<h2 id="backtests-lie-politely">Backtests lie politely</h2>
+<p>The most expensive bug is lookahead: using information in a backtest that would not have existed at decision time. Rules that keep us honest:</p>
+<ul>
+<li>Signals computed on bar *t* execute at bar *t+1* open, never at bar *t* close.</li>
+<li>Fees and slippage are charged on every fill; a strategy that only works at zero cost does not work.</li>
+<li>Corporate actions, contract rolls and session boundaries are handled in the data layer, not patched in the strategy.</li>
+</ul>
+<p>A naive strategy on random data should lose roughly its transaction costs. If your backtest of a naive strategy makes money, you have found a bug, not alpha. [TickForge](https://github.com/huieric/tickforge) encodes exactly this discipline — cleaning, OHLCV/VWAP aggregation, next-bar execution — and its demo backtest honestly returns about -2%.</p>
+<h2 id="observability-or-it-didn-t-happen">Observability or it didn't happen</h2>
+<p>Every stage emits counters: ticks received, deduplicated, rejected, gaps backfilled, orders sent, rejected by risk. When the P&amp;L moves, you should be able to tell within minutes whether the market moved, the feed broke, or your own code changed behavior. Prometheus-style metrics and structured logs are not decoration; in trading they are the difference between an incident and a mystery.</p>
+<p>None of this is glamorous. That is precisely why it is the job: <strong>the strategy is the easy part; trustworthy data and bounded downside are the system.</strong></p></main></div><footer><div class="wrap"><span><a href="https://github.com/huieric">GitHub</a> &nbsp; <a href="mailto:huieric2015@gmail.com">Email</a></span><span>&copy; 2026 Jinhui Zhu</span></div></footer></body></html>
