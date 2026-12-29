@@ -60,8 +60,8 @@ h1 .grad{color:var(--dim);font-size:.52em;font-weight:500;letter-spacing:.08em}
 .btn.mag:hover{background:#125a90}
 .btn.ghost{background:var(--panel);color:var(--text);border-color:#c9d5df}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
-.stat .num{font-weight:650;font-size:clamp(30px,4.6vw,42px);letter-spacing:-.02em;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.stat .num{font-weight:650;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;color:var(--text)}
 .stat .num.mag{color:var(--accent)}
 .stat .lab{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.55}
 /* sections */
@@ -169,6 +169,48 @@ h2{font-weight:650;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;margin
 .copy-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .email{font-family:var(--mono);font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:8px;word-break:break-all}
 button.btn{cursor:pointer;font-family:var(--sans)}
+
+/* how this site is built */
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.build-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.build-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:17px;font-weight:700;background:var(--accent-soft);color:var(--accent);border:1px solid #c9deee}
+.build-card.mag .build-icon{background:#f3f0fb;color:#5b4a8a;border-color:#ddd2f2}
+.build-card.grn .build-icon{background:var(--teal-soft);color:#0b5a53;border-color:#bfe0d9}
+.build-card.amb .build-icon{background:var(--amber-soft);color:var(--amber);border-color:#ecd9ae}
+.build-card h3{margin:0;font-size:15.5px;font-weight:650;line-height:1.45}
+.build-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7;flex:1}
+.build-card .tags{margin-top:2px}
+/* project covers */
+.viz::before{content:attr(data-initial);position:absolute;left:16px;bottom:2px;font-family:var(--mono);font-weight:700;font-size:72px;line-height:1;color:rgba(22,104,168,.10);pointer-events:none}
+.viz.cover-game{background:linear-gradient(135deg,#e8f1f8 0%,#e6f4f1 100%)}
+.viz.cover-trading{background:linear-gradient(135deg,#f3f0fb 0%,#e8f1f8 100%)}
+.viz.cover-trading::before{color:rgba(124,92,191,.12)}
+.viz.cover-oss{background:linear-gradient(135deg,#e6f4f1 0%,#faf0dc 100%)}
+.viz.cover-oss::before{color:rgba(15,118,110,.12)}
+.viz .flow{position:relative;z-index:1}
+/* timezone overlap */
+.tz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.tz-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.tz-card.home{border-color:#bfe0d9;background:var(--teal-soft)}
+.tz-card .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.tz-card .val{font-size:16px;font-weight:600;margin:0;line-height:1.5}
+.tz-card .val small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px;line-height:1.6}
+.tz-card .overlap{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:600}
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:860px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+.work-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.work-card h3{margin:0 0 6px;font-size:14.5px;font-weight:650}
+.work-card h3 span{color:var(--teal);margin-right:7px}
+.work-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+/* certification row */
+.cert-row{max-width:820px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.cert-row .cert-name{font-weight:600;font-size:14.5px}
+.cert-row .cert-name small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px}
+.cert-status{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--amber);background:var(--amber-soft);border:1px solid #ecd9ae;padding:6px 11px;border-radius:999px;white-space:nowrap}
+/* contact promises */
+.promise-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.promise{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid #bfe0d9;color:#0b5a53;background:var(--teal-soft)}
+.promise.blue{border-color:#c9deee;color:var(--accent);background:var(--accent-soft)}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
 .foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.5px;color:var(--dim)}
 .foot-in a{color:var(--muted);text-decoration:none;padding:8px 2px;min-height:32px;display:inline-flex;align-items:center}
@@ -183,6 +225,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
   .toast{transition:none}
 }
 @media (max-width:860px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .build-grid{grid-template-columns:repeat(2,1fr)}
+  .tz-grid{grid-template-columns:repeat(2,1fr)}
   .proj-grid{grid-template-columns:1fr}
   .proj.flagship,.proj.secondary{grid-column:auto}
   .proj.flagship ul{columns:1}
@@ -192,6 +237,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
   .wrap{padding:0 18px}
   .hero{padding:44px 18px 4px}
   .stats{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .build-grid,.tz-grid,.work-grid{grid-template-columns:1fr}
   .skill-grid,.edu-grid,.avail-grid{grid-template-columns:1fr}
   section{padding-top:52px}
   .brand{font-size:14px}
@@ -245,6 +291,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     <div class="stat"><div class="num" data-count="5">5</div><div class="lab">Years at<br>Tencent TiMi</div></div>
     <div class="stat"><div class="num mag">T9</div><div class="lab">Senior Level<br>Tencent IEG</div></div>
     <div class="stat"><div class="num" data-count="4" data-decimals="1">4.0</div><div class="lab">Perfect GPA<br>ASU M.S.</div></div>
+    <div class="stat"><div class="num" data-count="5">5</div><div class="lab">Open-Source<br>Projects</div></div>
+    <div class="stat"><div class="num mag">UTC+8</div><div class="lab">Shenzhen<br>Remote</div></div>
   </div>
 </header>
 
@@ -317,8 +365,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     </div>
     <div class="proj-grid">
       <article class="proj flagship" data-cat="flagship game">
-        <div class="viz">
-          <span class="badge flag">FLAGSHIP SHOWCASE</span>
+        <div class="viz cover-game" data-initial="G">
+          <span class="badge flag">★ FEATURED · FLAGSHIP SHOWCASE</span>
           <div class="flow">
             <span class="node mag">Unreal Engine 5<br>Client</span><span class="arrow">→</span>
             <span class="node">HTTP / JSON<br>GameCore API</span><span class="arrow">→</span>
@@ -347,8 +395,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
       </article>
 
       <article class="proj flagship" data-cat="flagship trading">
-        <div class="viz">
-          <span class="badge flag">FLAGSHIP SHOWCASE · SIMULATED</span>
+        <div class="viz cover-trading" data-initial="F">
+          <span class="badge flag">★ FEATURED · FLAGSHIP · SIMULATED</span>
           <div class="flow">
             <span class="node">Feed Gateway<br>Gap Backfill</span><span class="arrow">→</span>
             <span class="node mag">Pre-Trade Risk<br>Kill Switch</span><span class="arrow">→</span>
@@ -378,7 +426,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
       </article>
 
       <article class="proj secondary" data-cat="oss">
-        <div class="viz">
+        <div class="viz cover-oss" data-initial="T">
           <span class="badge oss">OPEN SOURCE</span>
           <div class="flow">
             <span class="node">Config<br>Files</span><span class="arrow">→</span>
@@ -398,7 +446,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
       </article>
 
       <article class="proj secondary" data-cat="game oss">
-        <div class="viz">
+        <div class="viz cover-game" data-initial="A">
           <span class="badge oss">SHOWCASE</span>
           <div class="flow">
             <span class="node">Presence</span><span class="arrow">→</span>
@@ -423,7 +471,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
       </article>
 
       <article class="proj secondary" data-cat="trading oss">
-        <div class="viz">
+        <div class="viz cover-trading" data-initial="T">
           <span class="badge oss">SHOWCASE</span>
           <div class="flow">
             <span class="node">Tick<br>Cleaning</span><span class="arrow">→</span>
@@ -449,6 +497,51 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     </div>
   </section>
 
+
+  <section id="how-built" class="reveal">
+    <p class="eyebrow">About This Site</p>
+    <h2>How This Site Is Built</h2>
+    <p class="sub">This page is itself a small production system — static where it can be, measured where it claims anything, and honest about what is simulated.</p>
+    <div class="build-grid">
+      <div class="build-card">
+        <div class="build-icon" aria-hidden="true">&lt;/&gt;</div>
+        <h3>Static Resume on GitHub Pages</h3>
+        <p>The resume you are reading is a single static page — no server to fall over, no database to leak, deployed straight from the repository.</p>
+        <div class="tags"><span class="tag">HTML / CSS / JS</span><span class="tag">GitHub Pages</span><span class="tag">Zero Backend</span></div>
+      </div>
+      <div class="build-card mag">
+        <div class="build-icon" aria-hidden="true">✎</div>
+        <h3>Astro Blog Subpage</h3>
+        <p>Long-form writing lives under the resume as an Astro subpage with a sidebar table of contents, sharing this page&rsquo;s exact layout and palette.</p>
+        <div class="tags"><span class="tag">Astro</span><span class="tag">Markdown</span><span class="tag">/resume/blog/</span></div>
+      </div>
+      <div class="build-card grn">
+        <div class="build-icon" aria-hidden="true">⬡</div>
+        <h3>4 Clean-Room Showcase Repos</h3>
+        <p>GameCore, FuturesDesk, ArenaCore and TickForge rebuild my career systems in the open — no company code, data, users or scale claimed.</p>
+        <div class="tags"><span class="tag">GameCore</span><span class="tag">FuturesDesk</span><span class="tag">ArenaCore</span><span class="tag">TickForge</span></div>
+      </div>
+      <div class="build-card amb">
+        <div class="build-icon" aria-hidden="true">✓</div>
+        <h3>Benchmarks &amp; Tests in Every Repo</h3>
+        <p>Every showcase ships with a passing test suite and a dated benchmark — 5,186 req/s, 389,953 orders/sec, 505,685 ticks/sec, measured, not estimated.</p>
+        <div class="tags"><span class="tag">Load Testing</span><span class="tag">Dated Benchmarks</span><span class="tag">Zero Dependencies</span></div>
+      </div>
+      <div class="build-card">
+        <div class="build-icon" aria-hidden="true">◉</div>
+        <h3>Prometheus-Style Observability</h3>
+        <p>The showcase services expose Prometheus metrics and journal-based crash recovery — the same discipline I ran for live game servers at TiMi.</p>
+        <div class="tags"><span class="tag">Prometheus</span><span class="tag">/metrics</span><span class="tag">Journal Recovery</span></div>
+      </div>
+      <div class="build-card mag">
+        <div class="build-icon" aria-hidden="true">⌘</div>
+        <h3>AI-Assisted Development Workflow</h3>
+        <p>Built and maintained with AI pair-programming under human review: AI drafts and verifies, I own the architecture, the claims and the merge.</p>
+        <div class="tags"><span class="tag">AI Pair-Programming</span><span class="tag">Human Review</span><span class="tag">CI/CD</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="education" class="reveal">
     <p class="eyebrow">Credentials</p>
     <h2>Education</h2>
@@ -469,25 +562,39 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
         <p class="meta">Wuhan, China</p>
       </div>
     </div>
+    <div class="cert-row">
+      <span class="cert-name">ASU Professional Certification — AI/ML · Big Data<small>Arizona State University · Parchment digital badge</small></span>
+      <span class="cert-status">Application submitted · Under review</span>
+    </div>
   </section>
 
   <section id="availability" class="reveal avail">
     <p class="eyebrow">Work Availability</p>
     <h2>Remote Availability</h2>
     <div><span class="open"><i></i>Open for Remote Work</span></div>
-    <div class="avail-grid">
-      <div class="avail-card">
-        <p class="lab">Location</p>
-        <p class="val">Shenzhen, China<small>Working remotely with teams worldwide</small></p>
+    <div class="tz-grid">
+      <div class="tz-card home">
+        <p class="lab">Base · Shenzhen</p>
+        <p class="val">UTC+8 (CST)<small id="local-time">Local time —</small><small>Working remotely with teams worldwide</small></p>
       </div>
-      <div class="avail-card">
-        <p class="lab">Timezone</p>
-        <p class="val">UTC+8 (CST)<small id="local-time">Local time —</small></p>
+      <div class="tz-card">
+        <p class="lab">Europe · UTC+1</p>
+        <p class="val">Same-day overlap<small class="overlap">15:00–19:00 CST</small><small>Your morning, my afternoon — live standups and reviews.</small></p>
       </div>
-      <div class="avail-card">
-        <p class="lab">Focus</p>
-        <p class="val">Backend · Realtime · Trading<small>Game servers, data pipelines, CI/CD &amp; performance</small></p>
+      <div class="tz-card">
+        <p class="lab">US East · UTC−5</p>
+        <p class="val">Evening overlap<small class="overlap">21:00–24:00 CST</small><small>Your morning standup lands in my evening window.</small></p>
       </div>
+      <div class="tz-card">
+        <p class="lab">US West · UTC−8</p>
+        <p class="val">Next-day overlap<small class="overlap">09:00–12:00 CST · next day</small><small>Your afternoon is my next morning — handoffs while you sleep.</small></p>
+      </div>
+    </div>
+    <div class="work-grid">
+      <div class="work-card"><h3><span>◆</span>Async-First Communication</h3><p>Written updates, recorded walkthroughs and clear tickets — progress never waits for a meeting.</p></div>
+      <div class="work-card"><h3><span>◆</span>Documentation-Driven</h3><p>Design notes and runbooks before code, so decisions survive time zones and handovers.</p></div>
+      <div class="work-card"><h3><span>◆</span>Code Review Culture</h3><p>Small diffs, automated tests and CI on every change — reviewable across any time zone.</p></div>
+      <div class="work-card"><h3><span>◆</span>Daily Sync Window</h3><p>A dependable daily overlap for standups, pairing and unblocking, in the windows above.</p></div>
     </div>
   </section>
 
@@ -514,6 +621,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     <p class="eyebrow mag">Contact</p>
     <h2>Let&rsquo;s Build Something<br>That Stays Up</h2>
     <div class="contact-box">
+      <div class="promise-row"><span class="promise">● Open to remote contracts</span><span class="promise blue">Replies within 24h</span><span class="promise blue">Shenzhen · UTC+8</span></div>
       <p>Have a realtime backend to build, a trading pipeline to harden, or a launch that cannot fall over? Email is the fastest way to reach me.</p>
       <div class="copy-row">
         <span class="email" id="email">huieric2015@gmail.com</span>
