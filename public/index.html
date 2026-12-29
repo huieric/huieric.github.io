@@ -290,46 +290,57 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
   .job::after{left:-26px}
   .contact-box{padding:24px 20px}
 }
-/* ---- Print / Download PDF: traditional resume document only ---- */
-.print-resume{display:none}
+/* ---- Traditional resume document: generated to PDF in-browser, print is only a fallback ---- */
+.print-resume{display:none;color:#1a1a1a;font-size:12.8px;line-height:1.55}
+html[lang="zh-CN"] .print-resume .pr-en{display:none}
+html:not([lang="zh-CN"]) .print-resume .pr-zh{display:none}
+.pr-head{border-bottom:2.2px solid #1668a8;padding-bottom:12px;margin-bottom:15px}
+.pr-name{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.15;margin:0}
+.pr-name small{font-size:16px;font-weight:500;color:#555;letter-spacing:.08em;margin-left:10px}
+.pr-title{font-size:14.5px;font-weight:600;color:#1668a8;margin:5px 0 8px}
+.pr-contact{font-size:12px;color:#333;line-height:1.7;margin:0}
+.pr-contact a{color:#333;text-decoration:none}
+.pr-contact .sep{color:#aaa;margin:0 6px}
+section.pr-sec{padding:0;margin:0 0 15px}
+.pr-sec>h2{font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1668a8;border-bottom:1px solid #c9d5df;padding-bottom:4px;margin:0 0 9px;break-after:avoid}
+.pr-zh .pr-sec>h2{letter-spacing:.22em}
+.pr-sec p{margin:0 0 6px}
+.pr-skills{list-style:none;margin:0;padding:0}
+.pr-skills li{display:grid;grid-template-columns:158px 1fr;gap:10px;margin:0 0 3.5px}
+.pr-zh .pr-skills li{grid-template-columns:96px 1fr}
+.pr-skills b{font-weight:650}
+.pr-entry{margin:0 0 11px;break-inside:avoid}
+.pr-entry:last-child{margin-bottom:0}
+.pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;break-after:avoid}
+.pr-row h3{font-size:13.5px;font-weight:700;margin:0;line-height:1.45}
+.pr-row h3 .pr-org{font-weight:600;color:#1668a8}
+.pr-row h3 .pr-tech{font-weight:500;color:#555;font-size:12px}
+.pr-date{font-size:12px;color:#555;white-space:nowrap}
+.pr-link{font-family:var(--mono);font-size:11.5px;color:#1668a8;text-decoration:none;white-space:nowrap}
+.pr-entry p{margin:2px 0 4px}
+.pr-entry ul{margin:2px 0 0;padding-left:17px}
+.pr-entry li{margin:0 0 2.5px}
+.pr-note{font-size:11.5px;color:#666;margin:-2px 0 10px}
+.pr-edu-detail{color:#333;margin:2px 0 0}
 @page{size:A4;margin:13mm 14mm}
 @media print{
   html{scroll-behavior:auto}
   body{background:#fff;padding-bottom:0}
   body>*:not(.print-resume){display:none!important}
-  .print-resume{display:block;color:#1a1a1a;font-size:12.8px;line-height:1.55}
-  html[lang="zh-CN"] .pr-en{display:none!important}
-  html:not([lang="zh-CN"]) .pr-zh{display:none!important}
-  .pr-head{border-bottom:2.2px solid #1668a8;padding-bottom:12px;margin-bottom:15px}
-  .pr-name{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.15;margin:0}
-  .pr-name small{font-size:16px;font-weight:500;color:#555;letter-spacing:.08em;margin-left:10px}
-  .pr-title{font-size:14.5px;font-weight:600;color:#1668a8;margin:5px 0 8px}
-  .pr-contact{font-size:12px;color:#333;line-height:1.7;margin:0}
-  .pr-contact a{color:#333;text-decoration:none}
-  .pr-contact .sep{color:#aaa;margin:0 6px}
-  section.pr-sec{padding:0;margin:0 0 15px}
-  .pr-sec>h2{font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1668a8;border-bottom:1px solid #c9d5df;padding-bottom:4px;margin:0 0 9px;break-after:avoid}
-  .pr-zh .pr-sec>h2{letter-spacing:.22em}
-  .pr-sec p{margin:0 0 6px}
-  .pr-skills{list-style:none;margin:0;padding:0}
-  .pr-skills li{display:grid;grid-template-columns:158px 1fr;gap:10px;margin:0 0 3.5px}
-  .pr-zh .pr-skills li{grid-template-columns:96px 1fr}
-  .pr-skills b{font-weight:650}
-  .pr-entry{margin:0 0 11px;break-inside:avoid}
-  .pr-entry:last-child{margin-bottom:0}
-  .pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;break-after:avoid}
-  .pr-row h3{font-size:13.5px;font-weight:700;margin:0;line-height:1.45}
-  .pr-row h3 .pr-org{font-weight:600;color:#1668a8}
-  .pr-row h3 .pr-tech{font-weight:500;color:#555;font-size:12px}
-  .pr-date{font-size:12px;color:#555;white-space:nowrap}
-  .pr-link{font-family:var(--mono);font-size:11.5px;color:#1668a8;text-decoration:none;white-space:nowrap}
-  .pr-entry p{margin:2px 0 4px}
-  .pr-entry ul{margin:2px 0 0;padding-left:17px}
-  .pr-entry li{margin:0 0 2.5px}
-  .pr-note{font-size:11.5px;color:#666;margin:-2px 0 10px}
-  .pr-edu-detail{color:#333;margin:2px 0 0}
-  a{text-decoration:none}
+  .print-resume{display:block}
+  .print-resume a{text-decoration:none}
 }
+/* Render state while html2canvas captures the resume at exact A4 width (794px = 210mm @96dpi) */
+.print-resume.pdf-render{display:block;position:absolute;top:0;left:0;right:0;margin:0 auto;width:794px;padding:49px 53px;background:#fff;box-shadow:0 4px 32px rgba(24,34,44,.18);z-index:60}
+.print-resume.pdf-render .pr-skills li{display:flex}
+.print-resume.pdf-render .pr-skills b{flex:0 0 158px}
+html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
+.pdf-overlay{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:70;background:var(--text);color:#fff;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;box-shadow:0 6px 24px rgba(24,34,44,.25);display:none;align-items:center;gap:10px;white-space:nowrap}
+.pdf-overlay.show{display:inline-flex}
+.pdf-overlay .spin{width:15px;height:15px;flex:none;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:pdfspin .7s linear infinite}
+@keyframes pdfspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pdf-overlay .spin{animation:none}}
+.pdf-nav[disabled],.btn.pdf[disabled]{opacity:.6;cursor:progress}
 </style>
 </head>
 <body>
@@ -816,7 +827,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     <span>Shenzhen · UTC+8 · Remote</span>
   </div>
 </footer>
-<!-- Print-only traditional resume: hidden on screen, the only thing printed / exported to PDF -->
+<!-- Traditional resume document: hidden on screen; rendered to PDF in-browser on Download PDF (print fallback outputs only this) -->
 <div class="print-resume" aria-hidden="true">
   <article class="pr-en">
     <header class="pr-head">
@@ -996,6 +1007,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+<div class="pdf-overlay" id="pdf-overlay" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span id="pdf-overlay-text">Generating PDF…</span></div>
 
 <script>
 (function(){
@@ -1226,9 +1238,165 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     });
   });
 
-  // Download PDF: browser print dialog; @media print outputs only the traditional resume document (.print-resume), in the current language
-  document.querySelectorAll("[data-download-pdf]").forEach(function(btn){
-    btn.addEventListener("click", function(){ window.print(); });
+  // Download PDF: generate the traditional resume (.print-resume, current language) as an A4 PDF
+  // in the browser via html2canvas + jsPDF and open it in a new tab. No print dialog;
+  // if the CDN libraries or generation fail, an in-page toast asks the user to retry.
+  var pdfButtons = Array.prototype.slice.call(document.querySelectorAll("[data-download-pdf]"));
+  var pdfOverlay = document.getElementById("pdf-overlay");
+  var pdfOverlayText = document.getElementById("pdf-overlay-text");
+  var pdfGenerating = false;
+  var pdfLibsPromise = null;
+  var lastPdfUrl = null;
+
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function(){ reject(new Error("Failed to load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadPdfLibs(){
+    if (window.html2canvas && window.jspdf) return Promise.resolve();
+    if (!pdfLibsPromise) {
+      var load = Promise.all([
+        loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
+        loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
+      ]).then(function(){
+        if (!window.html2canvas || !window.jspdf) throw new Error("PDF libraries unavailable");
+      });
+      var timeout = new Promise(function(_, reject){
+        setTimeout(function(){ reject(new Error("PDF libraries timed out")); }, 12000);
+      });
+      pdfLibsPromise = Promise.race([load, timeout]);
+      pdfLibsPromise.catch(function(){ pdfLibsPromise = null; });
+    }
+    return pdfLibsPromise;
+  }
+  function setPdfBusy(busy){
+    pdfButtons.forEach(function(btn){
+      btn.disabled = busy;
+      for (var i = btn.childNodes.length - 1; i >= 0; i--) {
+        if (btn.childNodes[i].nodeType === 3 && btn.childNodes[i].nodeValue.trim()) {
+          btn.childNodes[i].nodeValue = busy
+            ? (currentLang === "zh" ? "生成中…" : "Generating…")
+            : (currentLang === "zh" ? "下载 PDF" : "Download PDF");
+          break;
+        }
+      }
+    });
+    pdfOverlayText.textContent = currentLang === "zh" ? "正在生成 PDF…" : "Generating PDF…";
+    pdfOverlay.classList.toggle("show", busy);
+  }
+  function generateResumePdf(){
+    var el = document.querySelector(".print-resume");
+    var PAGE_W = 794;                    // A4 width in px @96dpi (210mm)
+    var PAGE_H = PAGE_W * 297 / 210;     // A4 height in px
+    var MARGIN_TOP = 49, MARGIN_BOTTOM = 40;
+    el.classList.add("pdf-render");
+    el.removeAttribute("aria-hidden");
+    function cleanup(){
+      el.classList.remove("pdf-render");
+      el.setAttribute("aria-hidden", "true");
+    }
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    return ready.then(function(){
+      return new Promise(function(resolve){ requestAnimationFrame(function(){ requestAnimationFrame(resolve); }); });
+    }).then(function(){
+      var totalH = el.scrollHeight;
+      // Page-break candidates: section tops and entry tops (never orphan a section heading)
+      var article = el.querySelector(currentLang === "zh" ? ".pr-zh" : ".pr-en");
+      var candidates = [];
+      article.querySelectorAll(".pr-sec").forEach(function(sec){ candidates.push(sec.offsetTop); });
+      article.querySelectorAll(".pr-entry").forEach(function(entry){
+        var prev = entry.previousElementSibling;
+        if (prev && prev.classList.contains("pr-entry")) candidates.push(entry.offsetTop);
+      });
+      candidates.sort(function(a, b){ return a - b; });
+      // Slice plan: break at the last candidate that fits, so entries are never cut in half
+      var slices = [], start = 0, first = true;
+      while (start < totalH - 1) {
+        var limit = start + PAGE_H - MARGIN_BOTTOM - (first ? 0 : MARGIN_TOP);
+        if (limit >= totalH) { slices.push({y: start, h: totalH - start, first: first}); break; }
+        var cut = 0;
+        candidates.forEach(function(c){ if (c > start + 240 && c <= limit && c > cut) cut = c; });
+        if (!cut) cut = limit;
+        slices.push({y: start, h: cut - start, first: first});
+        start = cut; first = false;
+      }
+      return window.html2canvas(el, {
+        scale: 2, backgroundColor: "#ffffff", logging: false,
+        width: PAGE_W, height: totalH, windowWidth: 1280, windowHeight: Math.ceil(totalH)
+      }).then(function(canvas){
+        var scale = canvas.width / PAGE_W;
+        var pdf = new window.jspdf.jsPDF({unit: "mm", format: "a4", orientation: "portrait"});
+        pdf.setProperties({title: currentLang === "zh" ? "朱锦辉 — 高级后端工程师" : "Jinhui Zhu — Senior Backend Engineer"});
+        slices.forEach(function(slice, i){
+          var page = document.createElement("canvas");
+          page.width = canvas.width;
+          page.height = Math.round(PAGE_H * scale);
+          var ctx = page.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, page.width, page.height);
+          ctx.drawImage(canvas,
+            0, Math.round(slice.y * scale), canvas.width, Math.round(slice.h * scale),
+            0, Math.round((slice.first ? 0 : MARGIN_TOP) * scale), canvas.width, Math.round(slice.h * scale));
+          if (i > 0) pdf.addPage();
+          pdf.addImage(page.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
+        });
+        return pdf.output("blob");
+      });
+    }).then(function(blob){
+      cleanup();
+      return blob;
+    }, function(err){
+      cleanup();
+      throw err;
+    });
+  }
+  pdfButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (pdfGenerating) return;
+      pdfGenerating = true;
+      setPdfBusy(true);
+      // Open the tab synchronously so popup blockers allow it; point it at the PDF when ready
+      var win = null;
+      try { win = window.open("", "_blank"); } catch (e) {}
+      if (win) {
+        try {
+          win.document.title = currentLang === "zh" ? "正在生成 PDF…" : "Generating PDF…";
+          win.document.body.style.cssText = "font-family:system-ui,sans-serif;color:#556672;padding:40px;font-size:15px";
+          win.document.body.textContent = currentLang === "zh" ? "正在生成简历 PDF，请稍候…" : "Generating resume PDF, one moment…";
+        } catch (e) {}
+      }
+      loadPdfLibs().then(generateResumePdf).then(function(blob){
+        if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
+        lastPdfUrl = URL.createObjectURL(blob);
+        if (win && !win.closed) {
+          win.location.assign(lastPdfUrl);
+        } else {
+          // Popup blocked (e.g. embedded preview): download the file instead
+          var a = document.createElement("a");
+          a.href = lastPdfUrl;
+          a.download = currentLang === "zh" ? "朱锦辉-简历.pdf" : "Jinhui-Zhu-Resume.pdf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      }).catch(function(){
+        if (win && !win.closed) { try { win.close(); } catch (e) {} }
+        var toast = document.getElementById("toast");
+        toast.textContent = currentLang === "zh"
+          ? "PDF 生成失败，请检查网络后重试"
+          : "Couldn't generate the PDF — check your connection and try again";
+        toast.classList.add("show");
+        setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+      }).then(function(){
+        pdfGenerating = false;
+        setPdfBusy(false);
+      });
+    });
   });
 
   // Copy email
