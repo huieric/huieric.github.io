@@ -42,7 +42,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-fi
 .lang-switch button{font-family:var(--sans);font-size:12.5px;font-weight:600;min-height:30px;padding:5px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
 .lang-switch button:hover{color:var(--accent)}
 .lang-switch button[aria-pressed="true"]{background:var(--text);color:#fff}
-.pdf-nav{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:var(--sans);font-size:12.5px;font-weight:600;min-height:34px;padding:7px 13px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
+.pdf-nav{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;font-family:var(--sans);font-size:12.5px;font-weight:600;min-height:34px;padding:7px 13px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
 .pdf-nav:hover{background:#125a90}
 .pdf-nav svg,.btn svg{width:15px;height:15px;flex:none}
 @media (max-width:1040px){.online{display:none}}
@@ -290,7 +290,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
   .job::after{left:-26px}
   .contact-box{padding:24px 20px}
 }
-/* ---- Traditional resume document: generated to PDF in-browser, print is only a fallback ---- */
+/* ---- Traditional resume document: print fallback (Download PDF links to pre-generated PDFs) ---- */
 .print-resume{display:none;color:#1a1a1a;font-size:12.8px;line-height:1.55}
 html[lang="zh-CN"] .print-resume .pr-en{display:none}
 html:not([lang="zh-CN"]) .print-resume .pr-zh{display:none}
@@ -330,17 +330,6 @@ section.pr-sec{padding:0;margin:0 0 15px}
   .print-resume{display:block}
   .print-resume a{text-decoration:none}
 }
-/* Render state while html2canvas captures the resume at exact A4 width (794px = 210mm @96dpi) */
-.print-resume.pdf-render{display:block;position:absolute;top:0;left:0;right:0;margin:0 auto;width:794px;padding:49px 53px;background:#fff;box-shadow:0 4px 32px rgba(24,34,44,.18);z-index:60}
-.print-resume.pdf-render .pr-skills li{display:flex}
-.print-resume.pdf-render .pr-skills b{flex:0 0 158px}
-html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
-.pdf-overlay{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:70;background:var(--text);color:#fff;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;box-shadow:0 6px 24px rgba(24,34,44,.25);display:none;align-items:center;gap:10px;white-space:nowrap}
-.pdf-overlay.show{display:inline-flex}
-.pdf-overlay .spin{width:15px;height:15px;flex:none;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:pdfspin .7s linear infinite}
-@keyframes pdfspin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pdf-overlay .spin{animation:none}}
-.pdf-nav[disabled],.btn.pdf[disabled]{opacity:.6;cursor:progress}
 </style>
 </head>
 <body>
@@ -360,7 +349,7 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </span>
-    <button type="button" class="pdf-nav" data-download-pdf><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</button>
+    <a class="pdf-nav" data-download-pdf href="/resume/jinhui-zhu-resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
   </div>
 </nav>
 
@@ -390,7 +379,7 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
     <a class="btn" href="#projects">View Projects</a>
     <a class="btn ghost" href="https://github.com/huieric" target="_blank" rel="noopener">GitHub @huieric</a>
     <a class="btn mag" href="#contact">Contact Me</a>
-    <button type="button" class="btn pdf" data-download-pdf><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</button>
+    <a class="btn pdf" data-download-pdf href="/resume/jinhui-zhu-resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
   </div>
   <div class="social-row" aria-label="Social links">
     <a href="https://github.com/huieric" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.27.41.36 1.23 0 2.47-.01 1.76-.01 2.11 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span class="social-label">GitHub</span> @huieric</a>
@@ -827,7 +816,7 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
     <span>Shenzhen · UTC+8 · Remote</span>
   </div>
 </footer>
-<!-- Traditional resume document: hidden on screen; rendered to PDF in-browser on Download PDF (print fallback outputs only this) -->
+<!-- Traditional resume document: hidden on screen; print fallback outputs only this. Download PDF opens the pre-generated PDF in a new tab. -->
 <div class="print-resume" aria-hidden="true">
   <article class="pr-en">
     <header class="pr-head">
@@ -1007,7 +996,6 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
-<div class="pdf-overlay" id="pdf-overlay" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span id="pdf-overlay-text">Generating PDF…</span></div>
 
 <script>
 (function(){
@@ -1200,6 +1188,9 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
     document.querySelectorAll(".lang-switch button").forEach(function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
     });
+    document.querySelectorAll("[data-download-pdf]").forEach(function(a){
+      a.href = currentLang === "zh" ? "/resume/jinhui-zhu-resume-zh.pdf" : "/resume/jinhui-zhu-resume.pdf";
+    });
     try { localStorage.setItem("jinhui-lang", currentLang); } catch (e) {}
     if (typeof tick === "function" && typeof timeEl !== "undefined" && timeEl) tick();
   }
@@ -1234,167 +1225,6 @@ html[lang="zh-CN"] .print-resume.pdf-render .pr-skills b{flex-basis:96px}
       var f = btn.getAttribute("data-filter");
       cards.forEach(function(card){
         card.hidden = !(f === "all" || card.getAttribute("data-cat").split(" ").indexOf(f) >= 0);
-      });
-    });
-  });
-
-  // Download PDF: generate the traditional resume (.print-resume, current language) as an A4 PDF
-  // in the browser via html2canvas + jsPDF and open it in a new tab. No print dialog;
-  // if the CDN libraries or generation fail, an in-page toast asks the user to retry.
-  var pdfButtons = Array.prototype.slice.call(document.querySelectorAll("[data-download-pdf]"));
-  var pdfOverlay = document.getElementById("pdf-overlay");
-  var pdfOverlayText = document.getElementById("pdf-overlay-text");
-  var pdfGenerating = false;
-  var pdfLibsPromise = null;
-  var lastPdfUrl = null;
-
-  function loadScript(src){
-    return new Promise(function(resolve, reject){
-      var s = document.createElement("script");
-      s.src = src;
-      s.onload = resolve;
-      s.onerror = function(){ reject(new Error("Failed to load " + src)); };
-      document.head.appendChild(s);
-    });
-  }
-  function loadPdfLibs(){
-    if (window.html2canvas && window.jspdf) return Promise.resolve();
-    if (!pdfLibsPromise) {
-      var load = Promise.all([
-        loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
-        loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
-      ]).then(function(){
-        if (!window.html2canvas || !window.jspdf) throw new Error("PDF libraries unavailable");
-      });
-      var timeout = new Promise(function(_, reject){
-        setTimeout(function(){ reject(new Error("PDF libraries timed out")); }, 12000);
-      });
-      pdfLibsPromise = Promise.race([load, timeout]);
-      pdfLibsPromise.catch(function(){ pdfLibsPromise = null; });
-    }
-    return pdfLibsPromise;
-  }
-  function setPdfBusy(busy){
-    pdfButtons.forEach(function(btn){
-      btn.disabled = busy;
-      for (var i = btn.childNodes.length - 1; i >= 0; i--) {
-        if (btn.childNodes[i].nodeType === 3 && btn.childNodes[i].nodeValue.trim()) {
-          btn.childNodes[i].nodeValue = busy
-            ? (currentLang === "zh" ? "生成中…" : "Generating…")
-            : (currentLang === "zh" ? "下载 PDF" : "Download PDF");
-          break;
-        }
-      }
-    });
-    pdfOverlayText.textContent = currentLang === "zh" ? "正在生成 PDF…" : "Generating PDF…";
-    pdfOverlay.classList.toggle("show", busy);
-  }
-  function generateResumePdf(){
-    var el = document.querySelector(".print-resume");
-    var PAGE_W = 794;                    // A4 width in px @96dpi (210mm)
-    var PAGE_H = PAGE_W * 297 / 210;     // A4 height in px
-    var MARGIN_TOP = 49, MARGIN_BOTTOM = 40;
-    el.classList.add("pdf-render");
-    el.removeAttribute("aria-hidden");
-    function cleanup(){
-      el.classList.remove("pdf-render");
-      el.setAttribute("aria-hidden", "true");
-    }
-    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    return ready.then(function(){
-      return new Promise(function(resolve){ requestAnimationFrame(function(){ requestAnimationFrame(resolve); }); });
-    }).then(function(){
-      var totalH = el.scrollHeight;
-      // Page-break candidates: section tops and entry tops (never orphan a section heading)
-      var article = el.querySelector(currentLang === "zh" ? ".pr-zh" : ".pr-en");
-      var candidates = [];
-      article.querySelectorAll(".pr-sec").forEach(function(sec){ candidates.push(sec.offsetTop); });
-      article.querySelectorAll(".pr-entry").forEach(function(entry){
-        var prev = entry.previousElementSibling;
-        if (prev && prev.classList.contains("pr-entry")) candidates.push(entry.offsetTop);
-      });
-      candidates.sort(function(a, b){ return a - b; });
-      // Slice plan: break at the last candidate that fits, so entries are never cut in half
-      var slices = [], start = 0, first = true;
-      while (start < totalH - 1) {
-        var limit = start + PAGE_H - MARGIN_BOTTOM - (first ? 0 : MARGIN_TOP);
-        if (limit >= totalH) { slices.push({y: start, h: totalH - start, first: first}); break; }
-        var cut = 0;
-        candidates.forEach(function(c){ if (c > start + 240 && c <= limit && c > cut) cut = c; });
-        if (!cut) cut = limit;
-        slices.push({y: start, h: cut - start, first: first});
-        start = cut; first = false;
-      }
-      return window.html2canvas(el, {
-        scale: 2, backgroundColor: "#ffffff", logging: false,
-        width: PAGE_W, height: totalH, windowWidth: 1280, windowHeight: Math.ceil(totalH)
-      }).then(function(canvas){
-        var scale = canvas.width / PAGE_W;
-        var pdf = new window.jspdf.jsPDF({unit: "mm", format: "a4", orientation: "portrait"});
-        pdf.setProperties({title: currentLang === "zh" ? "朱锦辉 — 高级后端工程师" : "Jinhui Zhu — Senior Backend Engineer"});
-        slices.forEach(function(slice, i){
-          var page = document.createElement("canvas");
-          page.width = canvas.width;
-          page.height = Math.round(PAGE_H * scale);
-          var ctx = page.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, page.width, page.height);
-          ctx.drawImage(canvas,
-            0, Math.round(slice.y * scale), canvas.width, Math.round(slice.h * scale),
-            0, Math.round((slice.first ? 0 : MARGIN_TOP) * scale), canvas.width, Math.round(slice.h * scale));
-          if (i > 0) pdf.addPage();
-          pdf.addImage(page.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
-        });
-        return pdf.output("blob");
-      });
-    }).then(function(blob){
-      cleanup();
-      return blob;
-    }, function(err){
-      cleanup();
-      throw err;
-    });
-  }
-  pdfButtons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      if (pdfGenerating) return;
-      pdfGenerating = true;
-      setPdfBusy(true);
-      // Open the tab synchronously so popup blockers allow it; point it at the PDF when ready
-      var win = null;
-      try { win = window.open("", "_blank"); } catch (e) {}
-      if (win) {
-        try {
-          win.document.title = currentLang === "zh" ? "正在生成 PDF…" : "Generating PDF…";
-          win.document.body.style.cssText = "font-family:system-ui,sans-serif;color:#556672;padding:40px;font-size:15px";
-          win.document.body.textContent = currentLang === "zh" ? "正在生成简历 PDF，请稍候…" : "Generating resume PDF, one moment…";
-        } catch (e) {}
-      }
-      loadPdfLibs().then(generateResumePdf).then(function(blob){
-        if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
-        lastPdfUrl = URL.createObjectURL(blob);
-        if (win && !win.closed) {
-          win.location.assign(lastPdfUrl);
-        } else {
-          // Popup blocked (e.g. embedded preview): download the file instead
-          var a = document.createElement("a");
-          a.href = lastPdfUrl;
-          a.download = currentLang === "zh" ? "朱锦辉-简历.pdf" : "Jinhui-Zhu-Resume.pdf";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }
-      }).catch(function(){
-        if (win && !win.closed) { try { win.close(); } catch (e) {} }
-        var toast = document.getElementById("toast");
-        toast.textContent = currentLang === "zh"
-          ? "PDF 生成失败，请检查网络后重试"
-          : "Couldn't generate the PDF — check your connection and try again";
-        toast.classList.add("show");
-        setTimeout(function(){ toast.classList.remove("show"); }, 3200);
-      }).then(function(){
-        pdfGenerating = false;
-        setPdfBusy(false);
       });
     });
   });
