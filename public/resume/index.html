@@ -184,6 +184,18 @@ h2{font-weight:650;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;margin
 .post-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
 .read-link{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent)}
 .post-card:hover .read-link{text-decoration:underline}
+.post-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-grid .post-card{max-width:none;display:flex;flex-direction:column;padding:24px}
+.post-grid .post-card h3{font-size:18px}
+.post-grid .post-card p{font-size:14px;flex:1}
+.post-grid .post-foot{margin-top:16px}
+.post-kind.blue{background:var(--accent-soft);color:var(--accent);border-color:#c9deee}
+.post-kind.teal{background:var(--teal-soft);color:#0b5a53;border-color:#bfe0d9}
+.post-kind.amber{background:var(--amber-soft);color:var(--amber);border-color:#ecd9ae}
+.view-all{margin:22px 0 0}
+.view-all a{font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;padding:10px 4px;min-height:38px;display:inline-flex;align-items:center}
+.view-all a:hover{text-decoration:underline}
+@media (max-width:680px){.post-grid{grid-template-columns:1fr}}
 .contact-box{max-width:820px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px}
 .contact-box p{color:var(--muted);line-height:1.75;margin:0 0 24px;max-width:560px}
 .copy-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -671,19 +683,61 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     <p class="eyebrow">Blog</p>
     <h2>Writing</h2>
     <p class="sub">Long-form technical writing since 2018 — the ideas behind the systems, written down properly.</p>
-    <a class="post-card" href="/resume/blog/sml/">
-      <span class="post-meta">
-        <span class="post-date">May 4, 2018</span>
-        <span class="post-kind">LONG-FORM ESSAY</span>
-      </span>
-      <h3>A deep insight into Functional Programming</h3>
-      <p>What functional programming is, its history, and how it compares to imperative programming — with examples in Python, Clojure, Haskell, and C++.</p>
-      <span class="tags"><span class="tag">Functional Programming</span><span class="tag">Python</span><span class="tag">Clojure</span><span class="tag">Haskell</span><span class="tag">C++</span></span>
-      <span class="post-foot">
-        <span class="read-link">Read the article →</span>
-        <span class="post-date">/resume/blog/sml/</span>
-      </span>
-    </a>
+    <div class="post-grid">
+      <a class="post-card" href="/resume/blog/cap-paxos/">
+        <span class="post-meta">
+          <span class="post-date">Feb 29, 2024</span>
+          <span class="post-kind blue">DISTRIBUTED SYSTEMS</span>
+        </span>
+        <h3>Distributed Systems Theory: From CAP to Paxos</h3>
+        <p>CAP, consistency models and Paxos — how distributed systems reach agreement when the network cannot be trusted. Originally published while at Tencent.</p>
+        <span class="tags"><span class="tag">Distributed Systems</span><span class="tag">CAP</span><span class="tag">Paxos</span><span class="tag">Consistency</span></span>
+        <span class="post-foot">
+          <span class="read-link">Read the article →</span>
+          <span class="post-date">/resume/blog/cap-paxos/</span>
+        </span>
+      </a>
+      <a class="post-card" href="/resume/blog/dynamic-config/">
+        <span class="post-meta">
+          <span class="post-date">Dec 29, 2026</span>
+          <span class="post-kind teal">GAME SERVERS</span>
+        </span>
+        <h3>Shipping Game Config Without Restarting the Server</h3>
+        <p>Rebuilding game configuration on Protocol Buffers at Tencent TiMi, so live tuning could ship without restarting servers or forcing players to update.</p>
+        <span class="tags"><span class="tag">Game Servers</span><span class="tag">Dynamic Config</span><span class="tag">Protocol Buffers</span><span class="tag">Live Ops</span></span>
+        <span class="post-foot">
+          <span class="read-link">Read the article →</span>
+          <span class="post-date">/resume/blog/dynamic-config/</span>
+        </span>
+      </a>
+      <a class="post-card" href="/resume/blog/market-data-pipeline/">
+        <span class="post-meta">
+          <span class="post-date">Dec 29, 2026</span>
+          <span class="post-kind amber">TRADING SYSTEMS</span>
+        </span>
+        <h3>Cleaning Market Data Before It Cleans You Out</h3>
+        <p>Tick cleaning, gap backfill, pre-trade risk and backtests without look-ahead — the unglamorous pipeline work that keeps automated trading honest.</p>
+        <span class="tags"><span class="tag">Market Data</span><span class="tag">Data Cleaning</span><span class="tag">Pre-Trade Risk</span><span class="tag">Backtesting</span></span>
+        <span class="post-foot">
+          <span class="read-link">Read the article →</span>
+          <span class="post-date">/resume/blog/market-data-pipeline/</span>
+        </span>
+      </a>
+      <a class="post-card" href="/resume/blog/sml/">
+        <span class="post-meta">
+          <span class="post-date">May 4, 2018</span>
+          <span class="post-kind">LONG-FORM ESSAY</span>
+        </span>
+        <h3>A deep insight into Functional Programming</h3>
+        <p>What functional programming is, its history, and how it compares to imperative programming — with examples in Python, Clojure, Haskell, and C++.</p>
+        <span class="tags"><span class="tag">Functional Programming</span><span class="tag">Python</span><span class="tag">Clojure</span><span class="tag">Haskell</span><span class="tag">C++</span></span>
+        <span class="post-foot">
+          <span class="read-link">Read the article →</span>
+          <span class="post-date">/resume/blog/sml/</span>
+        </span>
+      </a>
+    </div>
+    <p class="view-all"><a href="/resume/blog/">View all posts →</a></p>
   </section>
 
   <section id="contact" class="reveal">
@@ -843,9 +897,20 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 0 40px}
     "Daily Sync Window":"每日同步窗口",
     "A dependable daily overlap for standups, pairing and unblocking, in the windows above.":"在上述窗口内有可靠的每日重叠，用于站会、结对与解阻塞。",
     "Writing":"文章","Long-form technical writing since 2018 — the ideas behind the systems, written down properly.":"自 2018 年以来的长篇技术写作——把系统背后的思想认真写下来。",
+    "Feb 29, 2024":"2024 年 2 月 29 日","DISTRIBUTED SYSTEMS":"分布式系统",
+    "Distributed Systems Theory: From CAP to Paxos":"浅谈分布式理论：从 CAP 到 Paxos",
+    "CAP, consistency models and Paxos — how distributed systems reach agreement when the network cannot be trusted. Originally published while at Tencent.":"CAP、一致性模型与 Paxos——当网络不可信时，分布式系统如何达成一致。原文发表于腾讯任职期间。",
+    "Distributed Systems":"分布式系统","Consistency":"一致性",
+    "Dec 29, 2026":"2026 年 12 月 29 日","GAME SERVERS":"游戏服务器",
+    "Shipping Game Config Without Restarting the Server":"不重启服务器，发布游戏配置",
+    "Rebuilding game configuration on Protocol Buffers at Tencent TiMi, so live tuning could ship without restarting servers or forcing players to update.":"在 Tencent TiMi 基于 Protocol Buffers 重构游戏配置，让线上调参无需重启服务器、也无需强制玩家更新即可发布。",
+    "TRADING SYSTEMS":"交易系统",
+    "Cleaning Market Data Before It Cleans You Out":"清洗行情数据，别被它清洗出局",
+    "Tick cleaning, gap backfill, pre-trade risk and backtests without look-ahead — the unglamorous pipeline work that keeps automated trading honest.":"Tick 清洗、缺口回补、交易前风控与无未来函数的回测——那些不光鲜却让自动化交易保持诚实的管道工作。",
     "May 4, 2018":"2018 年 5 月 4 日","LONG-FORM ESSAY":"长篇文章",
+    "A deep insight into Functional Programming":"深入理解函数式编程",
     "What functional programming is, its history, and how it compares to imperative programming — with examples in Python, Clojure, Haskell, and C++.":"什么是函数式编程、它的历史，以及它与命令式编程的对比——附 Python、Clojure、Haskell 与 C++ 示例。",
-    "Functional Programming":"函数式编程","Read the article →":"阅读全文 →",
+    "Functional Programming":"函数式编程","Read the article →":"阅读全文 →","View all posts →":"查看全部文章 →",
     "Let’s Build Something":"一起打造","That Stays Up":"稳定运行的系统",
     "● Open to remote contracts":"● 开放远程合同机会","Replies within 24h":"24 小时内回复","Shenzhen · UTC+8":"深圳 · UTC+8",
     "Have a realtime backend to build, a trading pipeline to harden, or a launch that cannot fall over? Email is the fastest way to reach me.":"有实时后端要构建、交易管道要加固，或一次绝不能出事的上线？邮件是联系我最快的方式。",
