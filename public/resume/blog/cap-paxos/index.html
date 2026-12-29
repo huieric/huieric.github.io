@@ -40,9 +40,28 @@ nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-fi
 .nav-links a.active{color:#1668a8;font-weight:600}
 .online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
 .online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+
+.dl-pdf{font-size:13px;font-weight:600;color:#fff;background:#1668a8;padding:7px 14px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.dl-pdf:hover{background:#12557f;text-decoration:none}
+@media(max-width:700px){
+ .wrap{padding:0 14px}
+ .nav-in{flex-wrap:wrap;gap:8px;padding:8px 0;min-height:0}
+ .brand{font-size:15px}
+ .online{margin-left:auto;font-size:10px;padding:5px 9px}
+ .dl-pdf{font-size:12px;padding:6px 11px}
+ .nav-links{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{padding:7px 9px;font-size:13px;white-space:nowrap;min-height:32px}
+ .layout{padding:1.1rem .8rem 2rem;gap:1rem;display:flex;flex-direction:column}
+ main{order:1;padding:1.4rem 1.1rem;width:100%}
+ aside{order:2;width:100%}
+ h1{font-size:1.5rem}
+ h2{font-size:1.18rem}
+ body{line-height:1.7}
+}
 </style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
 <a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
-<span class="online"><i></i>Open to remote</span></div></nav>
+<a class="dl-pdf" href="/resume/jinhui-zhu-resume.pdf" target="_blank" rel="noopener">Download PDF</a><span class="online"><i></i>Open to remote</span></div></nav>
 <div class="layout"><aside><h3>Blog</h3><ul><li><a href="/resume/blog/">All posts</a></li><li><a class="current" href="/resume/blog/cap-paxos/">浅谈分布式理论：从 CAP 到 Paxos</a></li><li><a href="/resume/blog/dynamic-config/">Shipping Game Config Without Restarting the Server</a></li><li><a href="/resume/blog/market-data-pipeline/">Cleaning Market Data Before It Cleans You Out</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>On this page</h3><ul><li><a href="#">什么是分布式一致性问题</a></li><li><a href="#cap">CAP 理论</a></li><li><a href="#base">BASE 理论</a></li><li><a href="#2pc-3pc">2PC 与 3PC</a></li><li><a href="#2pc">2PC：二阶段提交</a></li><li><a href="#3pc">3PC：三阶段提交</a></li><li><a href="#paxos">Paxos 算法</a></li><li><a href="#">参考资料</a></li></ul></aside><main><h1>浅谈分布式理论：从 CAP 到 Paxos</h1><p class="date">February 29, 2024 · 原载于鹅厂架构师</p><p>从 2000 年 CAP 猜想提出，到今天上云成为大势所趋，分布式一致性早已是每个后端工程师绕不开的问题。这篇文章是我在腾讯期间写的一篇梳理，从 CAP、BASE 一路讲到 2PC/3PC 和 Paxos，重新润色后发在这里。</p>
 <h2 id="">什么是分布式一致性问题</h2>
 <p>业务增长后，提升系统吞吐通常有两条路：</p>

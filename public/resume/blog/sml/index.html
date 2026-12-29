@@ -40,9 +40,28 @@ nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-fi
 .nav-links a.active{color:#1668a8;font-weight:600}
 .online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
 .online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+
+.dl-pdf{font-size:13px;font-weight:600;color:#fff;background:#1668a8;padding:7px 14px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.dl-pdf:hover{background:#12557f;text-decoration:none}
+@media(max-width:700px){
+ .wrap{padding:0 14px}
+ .nav-in{flex-wrap:wrap;gap:8px;padding:8px 0;min-height:0}
+ .brand{font-size:15px}
+ .online{margin-left:auto;font-size:10px;padding:5px 9px}
+ .dl-pdf{font-size:12px;padding:6px 11px}
+ .nav-links{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{padding:7px 9px;font-size:13px;white-space:nowrap;min-height:32px}
+ .layout{padding:1.1rem .8rem 2rem;gap:1rem;display:flex;flex-direction:column}
+ main{order:1;padding:1.4rem 1.1rem;width:100%}
+ aside{order:2;width:100%}
+ h1{font-size:1.5rem}
+ h2{font-size:1.18rem}
+ body{line-height:1.7}
+}
 </style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
 <a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
-<span class="online"><i></i>Open to remote</span></div></nav>
+<a class="dl-pdf" href="/resume/jinhui-zhu-resume.pdf" target="_blank" rel="noopener">Download PDF</a><span class="online"><i></i>Open to remote</span></div></nav>
 <div class="layout"><aside><h3>Blog</h3><ul><li><a href="/resume/blog/">All posts</a></li><li><a class="current" href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>On this page</h3><ul><li><a href="#what-is-functional-programming">What is Functional Programming</a></li><li><a href="#history">History</a></li><li><a href="#comparison-to-imperative-programming">Comparison to Imperative Programming</a></li><li><a href="#characteristics">Characteristics</a></li><li><a href="#functional-programming-in-c">Functional Programming in C++</a></li></ul></aside><main><h1>A deep insight into Functional Programming</h1><p class="date">May 4, 2018</p>   <h2 id="what-is-functional-programming">What is Functional Programming</h2>
 <p>In computer science, functional programming is a programming paradigm—a style of building the structure and elements of computer programs—that treats computation as the evaluation of mathematical functions and avoids changing-state and mutable data. It is a declarative programming paradigm, which means programming is done with expressions or declarations instead of statements. In functional code, the output value of a function depends only on the arguments that are passed to the function, so calling a function f twice with the same value for an argument x produces the same result f(x) each time; this is in contrast to procedures depending on a local or global state, which may produce different results at different times when called with the same arguments but a different program state. Eliminating side effects, i.e., changes in state that do not depend on the function inputs, can make it much easier to understand and predict the behavior of a program, which is one of the key motivations for the development of functional programming.</p>
 <h2 id="history">History</h2>

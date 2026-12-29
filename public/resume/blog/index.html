@@ -39,9 +39,28 @@ nav{position:sticky;top:0;z-index:20;background:rgba(246,248,250,.9);backdrop-fi
 .nav-links a.active{color:#1668a8;font-weight:600}
 .online{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#0f766e;border:1px solid #bfe0d9;background:#e6f4f1;padding:6px 11px;border-radius:999px;white-space:nowrap}
 .online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0f766e;margin-right:7px}
+
+.dl-pdf{font-size:13px;font-weight:600;color:#fff;background:#1668a8;padding:7px 14px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.dl-pdf:hover{background:#12557f;text-decoration:none}
+@media(max-width:700px){
+ .wrap{padding:0 14px}
+ .nav-in{flex-wrap:wrap;gap:8px;padding:8px 0;min-height:0}
+ .brand{font-size:15px}
+ .online{margin-left:auto;font-size:10px;padding:5px 9px}
+ .dl-pdf{font-size:12px;padding:6px 11px}
+ .nav-links{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{padding:7px 9px;font-size:13px;white-space:nowrap;min-height:32px}
+ .layout{padding:1.1rem .8rem 2rem;gap:1rem;display:flex;flex-direction:column}
+ main{order:1;padding:1.4rem 1.1rem;width:100%}
+ aside{order:2;width:100%}
+ h1{font-size:1.5rem}
+ h2{font-size:1.18rem}
+ body{line-height:1.7}
+}
 </style></head><body><nav><div class="wrap nav-in"><a class="brand" href="/">Jinhui Zhu</a><div class="nav-links">
 <a href="/#skills">Skills</a><a href="/#career">Career</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a class="active" href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
-<span class="online"><i></i>Open to remote</span></div></nav>
+<a class="dl-pdf" href="/resume/jinhui-zhu-resume.pdf" target="_blank" rel="noopener">Download PDF</a><span class="online"><i></i>Open to remote</span></div></nav>
 <div class="layout"><aside><h3>Blog</h3><ul><li><a class="current" href="/resume/blog/">All posts</a></li><li><a href="/resume/blog/cap-paxos/">浅谈分布式理论：从 CAP 到 Paxos</a></li><li><a href="/resume/blog/dynamic-config/">Shipping Game Config Without Restarting the Server</a></li><li><a href="/resume/blog/market-data-pipeline/">Cleaning Market Data Before It Cleans You Out</a></li><li><a href="/resume/blog/sml/">A deep insight into Functional Programming</a></li></ul><h3>About</h3><ul><li><a href="/">Resume</a></li><li><a href="/#projects">Projects</a></li><li><a href="https://github.com/huieric">GitHub</a></li></ul></aside><main><h1>Blog</h1><p style="color:#556672;margin-top:.2rem">Notes on systems, programming languages, and building things.</p>
 <a class="post-card" href="/resume/blog/cap-paxos/"><h2>浅谈分布式理论：从 CAP 到 Paxos</h2><p class="date">February 29, 2024</p>
 <p>从 CAP、BASE、2PC/3PC 到 Paxos，梳理分布式一致性理论。腾讯期间所写，润色转载。</p></a>
